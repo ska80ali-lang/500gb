@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { PolicyPlaceholder } from "@/components/layout/PolicyPlaceholder";
+import { LegalPage } from "@/components/layout/LegalPage";
+import { termsAndConditions } from "@/config/legal";
 
-// PLACEHOLDER — replace with the owner’s real Terms & Conditions before launch.
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  robots: { index: false, follow: true },
+  title: termsAndConditions.title,
+  description: termsAndConditions.description,
   alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
-  return <PolicyPlaceholder title="Terms & Conditions" />;
+  return <LegalPage doc={termsAndConditions} />;
 }

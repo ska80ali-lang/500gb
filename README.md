@@ -26,7 +26,7 @@ The page is one route (`/`) with these sections:
 | 12 | Final CTA | `FinalCTASection.tsx` |
 | 13 | Footer with policy links | `components/layout/Footer.tsx` |
 
-Also included: a mobile sticky price bar (hides over pricing, FAQ, final CTA and footer), a "purchase link available soon" notice, placeholder policy pages, a 404 page, an auto-generated social image, a sitemap and `robots.txt`.
+Also included: a mobile sticky price bar (hides over pricing, FAQ, final CTA and footer), a "purchase link available soon" notice, Privacy / Terms / Refund pages, a support email, a 404 page, an auto-generated social image, a sitemap and `robots.txt`.
 
 ## 2. Tech stack
 
@@ -51,7 +51,7 @@ app/
   twitter-image.tsx
   icon.svg              Favicon
   robots.ts, sitemap.ts, not-found.tsx
-  privacy-policy/, terms/, refund-policy/   Placeholder policy pages
+  privacy-policy/, terms/, refund-policy/   Legal pages (text in config/legal.ts)
 components/
   layout/               Header, Footer, Logo, PolicyPlaceholder
   sections/             One file per page section
@@ -59,7 +59,8 @@ components/
                         AssetCard, AssetImage, BeforeAfter, SectionHeading, Button
 config/
   product.ts            ★ Product facts: price, copy, categories, software, FAQ, images
-  site.ts               ★ Brand, navigation, policy links, contact, social, SEO text
+  site.ts               ★ Brand, navigation, policy links, support email, social, SEO text
+  legal.ts              ★ Privacy Policy, Terms & Conditions, Refund Policy text
 lib/
   checkout.ts           Reads and validates the checkout URL
   analytics.ts          Click-tracking hook (no-op until analytics is added)
@@ -113,7 +114,9 @@ All product copy is in `config/product.ts`:
 - `cta`: button labels and the "available soon" message
 - `faqs`: questions and answers
 
-Navigation, SEO title and description, policy links, contact details and social links are in `config/site.ts`. Section headings that are not product facts are written directly in each section file.
+Navigation, SEO title and description, policy links, the support email (`contact.email`) and social links are in `config/site.ts`. The support email appears in the footer, the FAQ section and on every legal page.
+
+**Legal pages:** the text of `/privacy-policy`, `/terms` and `/refund-policy` is in `config/legal.ts`. Edit it there, and update `LAST_UPDATED` when you do. The refund policy treats the bundle as a non-refundable digital product, except when files are corrupted or won't download, access isn't received, or there's a duplicate charge, and the issue can't be fixed. Problems must be reported within `REFUND_REPORT_WINDOW_DAYS` (7) days. These are plain-language templates, not legal advice; have them reviewed if you need certainty. Section headings that are not product facts are written directly in each section file.
 
 ## 9. Add product images
 
@@ -179,8 +182,8 @@ The page uses only the supplied product information. These items are still unkno
 - [ ] **Checkout URL:** add `NEXT_PUBLIC_CHECKOUT_URL` when ready.
 - [x] **Public domain:** `https://editorbundle.vercel.app` (set `NEXT_PUBLIC_SITE_URL` only if you move to a custom domain).
 - [ ] **Real preview images** for the five showcase slots and the LUT before/after pair (section 9).
-- [ ] **Policy pages:** `/privacy-policy`, `/terms` and `/refund-policy` are clearly marked placeholders (and set to `noindex`). Replace them with your real policies.
-- [ ] **Support contact:** add an email or URL in `config/site.ts` → `contact` to show a Contact link. Until then, buyers are told to use the support details provided with their purchase.
+- [x] **Policy pages:** written in `config/legal.ts`. Review them, especially the 7-day reporting window and the usage terms (whether individual assets carry their own licences).
+- [x] **Support email:** ska80ali@gmail.com (`config/site.ts` → `contact.email`).
 - [ ] **Course bonus — included or add-on?** The original checkout shows the course as a "bumper offer" checkbox. The page currently presents it as an advertised bonus. Confirm whether it is included at ₹39 or a separate add-on, and adjust `bonus` text in `config/product.ts` if needed.
 - [ ] **Course bonus details:** names, modules, language, platform and access period are not stated anywhere.
 - [ ] **Delivery method:** how access is delivered (email, link, drive, etc.) is not stated.

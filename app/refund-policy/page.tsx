@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { PolicyPlaceholder } from "@/components/layout/PolicyPlaceholder";
+import { LegalPage } from "@/components/layout/LegalPage";
+import { refundPolicy } from "@/config/legal";
 
-// PLACEHOLDER — replace with the owner’s real Refund Policy before launch.
 export const metadata: Metadata = {
-  title: "Refund Policy",
-  robots: { index: false, follow: true },
+  title: refundPolicy.title,
+  description: refundPolicy.description,
   alternates: { canonical: "/refund-policy" },
 };
 
 export default function RefundPolicyPage() {
-  return <PolicyPlaceholder title="Refund Policy" />;
+  return <LegalPage doc={refundPolicy} />;
 }

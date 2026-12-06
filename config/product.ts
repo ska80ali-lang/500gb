@@ -8,6 +8,8 @@
  * category, file formats, plugin names or course details unless confirmed.
  */
 
+import { site } from "./site";
+
 export type CategoryId = "transitions" | "luts" | "sfx" | "vfx" | "plugins";
 
 export type ImageSlot = {
@@ -339,7 +341,13 @@ export const faqs: { question: string; answer: string[] }[] = [
   {
     question: "What should I do if I face a download or file issue?",
     answer: [
-      "Please use the support or contact details provided with your purchase, and include a short description of the issue so it can be looked into.",
+      `Email ${site.contact.email} with your order details and a short description (a screenshot helps). We’ll help fix the issue, for example by sending a working link or replacement files.`,
+    ],
+  },
+  {
+    question: "Can I get a refund?",
+    answer: [
+      "Because this is a digital product delivered instantly, purchases are non-refundable. If your files are corrupted, won’t download, or you didn’t receive access — and we can’t fix it — you’re eligible for a refund. See the Refund Policy for details.",
     ],
   },
 ];

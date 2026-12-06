@@ -35,8 +35,7 @@ export const site = {
   ],
 
   /**
-   * Policy pages. These routes currently show a clearly marked placeholder.
-   * Replace the content in app/(policies)/… or point `href` to your own policy URLs.
+   * Policy pages. Their text lives in config/legal.ts.
    */
   policies: [
     { label: "Privacy Policy", href: "/privacy-policy" },
@@ -44,9 +43,9 @@ export const site = {
     { label: "Refund Policy", href: "/refund-policy" },
   ],
 
-  /** Add a public support email or URL here when available. Leave empty to hide. */
+  /** Public support email (shown in the footer, FAQ and policy pages). */
   contact: {
-    email: "",
+    email: "ska80ali@gmail.com",
     url: "",
   },
 

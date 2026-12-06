@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { PolicyPlaceholder } from "@/components/layout/PolicyPlaceholder";
+import { LegalPage } from "@/components/layout/LegalPage";
+import { privacyPolicy } from "@/config/legal";
 
-// PLACEHOLDER — replace with the owner’s real Privacy Policy before launch.
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  robots: { index: false, follow: true },
+  title: privacyPolicy.title,
+  description: privacyPolicy.description,
   alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
-  return <PolicyPlaceholder title="Privacy Policy" />;
+  return <LegalPage doc={privacyPolicy} />;
 }

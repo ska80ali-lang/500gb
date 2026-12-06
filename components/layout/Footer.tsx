@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import { product } from "@/config/product";
 import { site } from "@/config/site";
 import { Logo } from "./Logo";
@@ -12,6 +13,15 @@ export function Footer() {
         <div className="col-span-2 max-w-sm md:col-span-1">
           <Logo />
           <p className="mt-4 text-[15px] leading-relaxed text-muted">{product.description}</p>
+          {site.contact.email && (
+            <p className="mt-4 text-[15px] text-muted">
+              Support:{" "}
+              <a href={`mailto:${site.contact.email}`} className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline">
+                <Mail aria-hidden className="size-4" />
+                {site.contact.email}
+              </a>
+            </p>
+          )}
           {site.social.length > 0 && (
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
               {site.social.map((s) => (
@@ -30,7 +40,7 @@ export function Footer() {
           <ul className="mt-4 space-y-1">
             {[...site.nav, { label: "Pricing", href: "#pricing" }].map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="inline-flex min-h-10 items-center text-[15px] text-muted hover:text-fg">
+                <a href={`/${item.href}`} className="inline-flex min-h-10 items-center text-[15px] text-muted hover:text-fg">
                   {item.label}
                 </a>
               </li>
@@ -48,13 +58,6 @@ export function Footer() {
                 </a>
               </li>
             ))}
-            {site.contact.email && (
-              <li>
-                <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-10 items-center text-[15px] text-muted hover:text-fg">
-                  Contact
-                </a>
-              </li>
-            )}
             {!site.contact.email && site.contact.url && (
               <li>
                 <a href={site.contact.url} rel="noopener noreferrer" target="_blank" className="inline-flex min-h-10 items-center text-[15px] text-muted hover:text-fg">
