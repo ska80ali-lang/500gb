@@ -1,10 +1,12 @@
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { formatPrice, product } from "@/config/product";
 import { CheckoutButton } from "@/components/ui/CheckoutButton";
 import { buttonClasses } from "@/components/ui/Button";
 import { BundleBox } from "./BundleBox";
 
 export function HeroSection() {
+  const compareAt = product.compareAtPrice && product.compareAtPrice > product.price ? product.compareAtPrice : null;
+  const savePercent = compareAt ? Math.round((1 - product.price / compareAt) * 100) : 0;
   const assurances = ["Instant access", "Lifetime access", `${product.bonus.hours}-hour course bonus`];
 
   return (
@@ -35,9 +37,24 @@ export function HeroSection() {
             and client work.
           </p>
 
-          <div className="mt-6 flex items-center justify-center gap-3 lg:justify-start">
-            <span className="text-5xl font-bold tracking-[-0.04em] text-fg">{formatPrice()}</span>
-            <span className="rounded-full bg-accent-soft px-3 py-1 text-[13px] font-semibold text-accent">{product.priceLabel}</span>
+          <div className="mt-6 flex flex-col items-center lg:items-start">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
+              <Sparkles aria-hidden className="size-3.5" />
+              {product.priceLabel}
+            </span>
+            <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 lg:justify-start">
+              <span className="sr-only">{product.priceLabel}: </span>
+              <span className="text-5xl font-bold tracking-[-0.04em] text-fg md:text-6xl">{formatPrice()}</span>
+              {compareAt && (
+                <>
+                  <s className="text-2xl font-semibold text-muted decoration-[#d70015]/70 decoration-2 md:text-[1.75rem]">
+                    <span className="sr-only">Regular price </span>
+                    {formatPrice(compareAt)}
+                  </s>
+                  <span className="rounded-full bg-[#34c759]/15 px-2.5 py-1 text-[13px] font-bold text-[#1a7f37]">Save {savePercent}%</span>
+                </>
+              )}
+            </p>
           </div>
 
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">

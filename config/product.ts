@@ -66,6 +66,12 @@ export const product = {
 
   /** Label shown next to the price, taken from the supplied product page. */
   priceLabel: "Launch price",
+  /**
+   * Struck-through comparison price shown in the hero only (e.g. ₹1,999 → ₹39).
+   * Matches the "Sub Total ₹1,999" shown on the SuperProfile checkout.
+   * Use a genuine regular/earlier price. Set to null to hide it.
+   */
+  compareAtPrice: 1999 as number | null,
 
   stats: {
     size: { value: "500GB+", label: "Premium editing assets" },

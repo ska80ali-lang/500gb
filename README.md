@@ -100,7 +100,9 @@ Open `config/product.ts` and change one value:
 price: 39,
 ```
 
-Every price on the site reads from this value: hero button, offer card, sticky bar, final CTA and social image. It is formatted in Indian style (₹39, ₹1,499). The site never shows an original or crossed-out price, a discount, a countdown or a deadline.
+Every price on the site reads from this value: hero button, offer card, sticky bar, final CTA and social image.
+
+**Comparison price (hero only):** `compareAtPrice: 1999` shows ~~₹1,999~~ next to ₹39 with an automatic "Save 98%" badge and the "Launch price" tag. It matches the Sub Total shown on the SuperProfile checkout. Change it in `config/product.ts`, or set it to `null` to hide it. Use a genuine regular or earlier price: Indian consumer rules treat made-up reference prices as misleading. It is formatted in Indian style (₹39, ₹1,499). The site never shows a countdown, deadline or fake stock message.
 
 ## 8. Update product text
 
@@ -191,5 +193,5 @@ The page uses only the supplied product information. These items are still unkno
 - [ ] **File formats and per-category counts:** not stated. Only the 500GB+ / 1,00,000+ totals are used.
 - [ ] **Compatibility:** shown as resources "for multiple editing workflows" with a disclaimer. No universal compatibility is claimed.
 - [ ] **Testimonials / social proof:** none are shown. Add only genuine, permissioned reviews.
-- [ ] **Price:** ₹39 is taken from the supplied product page. Confirm it in `config/product.ts`.
+- [ ] **Price:** ₹39, with a hero comparison price of ₹1,999 (both from the SuperProfile page). Confirm them in `config/product.ts`.
 - [ ] **Social links:** add them in `config/site.ts` → `social` if wanted.
