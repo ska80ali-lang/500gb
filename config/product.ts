@@ -74,7 +74,7 @@ export const product = {
    * Matches the "Sub Total ₹1,999" shown on the SuperProfile checkout.
    * Use a genuine regular/earlier price. Set to null to hide it.
    */
-  compareAtPrice: 1999 as number | null,
+  compareAtPrice: 1499 as number | null,
 
   stats: {
     size: { value: "500GB+", label: "Premium editing assets" },
