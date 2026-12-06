@@ -57,11 +57,13 @@ export const product = {
   locale: "en-IN",
 
   /**
-   * External SuperProfile checkout link. Set via the NEXT_PUBLIC_CHECKOUT_URL
-   * environment variable (see .env.example and README). Leave empty until the
-   * final link is available.
+   * External SuperProfile checkout link used by every purchase button.
+   * Change it here, or override it with the NEXT_PUBLIC_CHECKOUT_URL
+   * environment variable (see .env.example and README).
    */
-  checkoutUrl: process.env.NEXT_PUBLIC_CHECKOUT_URL ?? "",
+  checkoutUrl:
+    process.env.NEXT_PUBLIC_CHECKOUT_URL ||
+    "https://superprofile.bio/vp/500gb-mega-editing-bundle--transitions--luts--sfx--vfx---plugins?checkout=true",
   /** Open checkout in a new tab. Same tab is usually smoother for buyers. */
   checkoutOpensInNewTab: false,
 

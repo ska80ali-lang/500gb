@@ -143,9 +143,9 @@ Social image: `app/opengraph-image.tsx` builds it from config. To use your own, 
 
 ## 10. Add the SuperProfile checkout URL
 
-Every purchase button on the site uses **one** setting: `NEXT_PUBLIC_CHECKOUT_URL`.
+Every purchase button on the site uses **one** link: `checkoutUrl` in `config/product.ts`, which is already set to the SuperProfile checkout. The `NEXT_PUBLIC_CHECKOUT_URL` environment variable, if set, overrides it.
 
-- **Empty (default):** clicking a purchase button shows "Purchase link will be available soon." Nothing breaks and nothing navigates.
+- **Empty:** clicking a purchase button shows "Purchase link will be available soon." Nothing breaks and nothing navigates.
 - **Set:** every purchase button becomes a normal link to that URL. Only full `https://` links are accepted; anything else is ignored and treated as empty.
 
 **Locally:** copy `.env.example` to `.env.local` and fill it in:
@@ -179,7 +179,7 @@ No tracking is installed and no IDs are invented. If you later add Google Analyt
 
 The page uses only the supplied product information. These items are still unknown and were **left out or written carefully**:
 
-- [ ] **Checkout URL:** add `NEXT_PUBLIC_CHECKOUT_URL` when ready.
+- [x] **Checkout URL:** set as the default in `config/product.ts` (`checkoutUrl`); `NEXT_PUBLIC_CHECKOUT_URL` overrides it.
 - [x] **Public domain:** `https://editorbundle.vercel.app` (set `NEXT_PUBLIC_SITE_URL` only if you move to a custom domain).
 - [x] **Real preview images:** hero, transitions, LUT before/after, sound effects, VFX, plugins & tools (section 9).
 - [ ] **Plugins named in the plugins image:** make sure those tools are legitimately included and licensed for redistribution.
