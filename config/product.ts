@@ -52,7 +52,7 @@ export const product = {
     "Transitions, LUTs, sound effects, VFX overlays and editing tools — a large collection of video-editing resources gathered into one creator-focused bundle.",
 
   /** Price in whole rupees. Change this one value to update every price on the site. */
-  price: 299,
+  price: 199,
   currency: "INR",
   locale: "en-IN",
 
