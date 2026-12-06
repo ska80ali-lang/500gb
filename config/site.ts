@@ -3,7 +3,7 @@
  */
 
 function normaliseSiteUrl(raw: string | undefined): string {
-  const fallback = "http://localhost:3000";
+  const fallback = "https://editorbundle.vercel.app";
   if (!raw) return fallback;
   try {
     const url = new URL(raw);
@@ -16,7 +16,7 @@ function normaliseSiteUrl(raw: string | undefined): string {
 
 export const site = {
   brand: "Creator Editor Bundle",
-  /** Public site address used for canonical URL, sitemap and social cards. Set NEXT_PUBLIC_SITE_URL. */
+  /** Public site address used for canonical URL, sitemap and social cards. Defaults to https://editorbundle.vercel.app; override with NEXT_PUBLIC_SITE_URL (e.g. a custom domain). */
   url: normaliseSiteUrl(
     process.env.NEXT_PUBLIC_SITE_URL ||
       (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined),

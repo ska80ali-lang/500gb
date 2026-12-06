@@ -18,7 +18,7 @@ export function CompatibilitySection() {
             <li key={s.name} className="surface reveal flex items-center gap-4 rounded-2xl p-4 md:p-5">
               <span
                 aria-hidden
-                className="grid size-12 shrink-0 place-items-center rounded-xl border border-line-2 bg-gradient-to-b from-white/[0.10] to-white/[0.02] text-sm font-bold tracking-tight text-fg"
+                className="grid size-12 shrink-0 place-items-center rounded-xl bg-ink-2 text-sm font-bold tracking-tight text-fg"
               >
                 {s.monogram}
               </span>
@@ -30,7 +30,7 @@ export function CompatibilitySection() {
           ))}
         </ul>
 
-        <div className="mx-auto mt-8 flex max-w-3xl items-start gap-3 rounded-2xl border border-accent/25 bg-accent/[0.06] p-5 text-left">
+        <div className="mx-auto mt-8 flex max-w-3xl items-start gap-3 rounded-2xl bg-accent-soft p-5 text-left">
           <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
           <p className="text-[15px] leading-relaxed text-fg/90">
             <strong className="font-semibold text-fg">Please note: </strong>

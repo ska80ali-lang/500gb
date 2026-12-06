@@ -30,7 +30,7 @@ export function AssetShowcaseSection() {
                 className="reveal grid scroll-mt-24 grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-14 lg:gap-20"
               >
                 <figure className={flip ? "md:order-2" : ""}>
-                  <div className="overflow-hidden rounded-3xl border border-line bg-card shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)]">
+                  <div className="overflow-hidden rounded-3xl border border-line bg-card shadow-[0_30px_60px_-30px_rgb(0_0_0/0.35)]">
                     {c.id === "luts" ? (
                       <BeforeAfter before={product.lutBeforeImage} after={c.showcase.image} sizes={imageSizes} />
                     ) : (

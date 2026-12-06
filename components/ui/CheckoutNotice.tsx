@@ -37,10 +37,10 @@ export function CheckoutNotice() {
       {open && (
         <div
           key={tick}
-          className="pointer-events-auto fixed left-1/2 bottom-[calc(env(safe-area-inset-bottom)+6rem)] md:bottom-8 w-[min(calc(100vw-2rem),26rem)] -translate-x-1/2 animate-[toast-in_220ms_ease-out] rounded-2xl border border-line-2 bg-card-2/95 p-4 pr-12 shadow-[0_24px_60px_-12px_rgb(0_0_0/0.8)] backdrop-blur-xl"
+          className="pointer-events-auto fixed left-1/2 bottom-[calc(env(safe-area-inset-bottom)+6rem)] md:bottom-8 w-[min(calc(100vw-2rem),26rem)] -translate-x-1/2 animate-[toast-in_220ms_ease-out] rounded-2xl border border-line bg-white/95 p-4 pr-12 shadow-[0_24px_60px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl"
         >
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
+            <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
               <Clock3 aria-hidden className="size-4" />
             </span>
             <div>
@@ -51,7 +51,7 @@ export function CheckoutNotice() {
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="absolute right-2 top-2 grid size-9 place-items-center rounded-full text-muted hover:bg-white/10 hover:text-fg"
+            className="absolute right-2 top-2 grid size-9 place-items-center rounded-full text-muted hover:bg-black/5 hover:text-fg"
             aria-label="Dismiss message"
           >
             <X aria-hidden className="size-4" />

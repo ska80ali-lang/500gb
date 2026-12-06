@@ -18,12 +18,12 @@ export function FAQItem({ id, question, answer, open, onToggle }: Props) {
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-medium text-fg transition-colors hover:text-white md:py-6 md:text-lg"
+          className="flex w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-medium text-fg transition-colors hover:text-accent md:py-6 md:text-lg"
         >
           {question}
           <span
             aria-hidden
-            className={`grid size-8 shrink-0 place-items-center rounded-full border border-line-2 transition-[transform,background-color] duration-300 ${open ? "rotate-45 bg-accent text-ink border-accent" : "text-muted"}`}
+            className={`grid size-8 shrink-0 place-items-center rounded-full border border-line-2 transition-[transform,background-color] duration-300 ${open ? "rotate-45 bg-accent text-white border-accent" : "text-muted"}`}
           >
             <Plus className="size-4" />
           </span>

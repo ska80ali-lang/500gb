@@ -14,7 +14,7 @@ export function PolicyPlaceholder({ title }: { title: string }) {
           <Logo compact />
         </Link>
         <h1 className="mt-16 text-4xl font-semibold tracking-[-0.03em] text-fg md:text-5xl">{title}</h1>
-        <div className="mt-8 rounded-2xl border border-accent/25 bg-accent/[0.06] p-6">
+        <div className="mt-8 rounded-2xl bg-accent-soft p-6">
           <p className="font-semibold text-fg">This policy is being prepared.</p>
           <p className="mt-2 leading-relaxed text-muted">
             The full {title.toLowerCase()} will be published here. Until then, please refer to the terms shown on the

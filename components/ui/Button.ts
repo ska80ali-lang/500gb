@@ -10,10 +10,9 @@ const sizes = {
 } as const;
 
 const variants = {
-  primary:
-    "bg-accent text-ink hover:bg-[#ffd75c] shadow-[0_1px_0_0_rgb(255_255_255/0.5)_inset,0_10px_30px_-12px_rgb(246_201_69/0.6)] hover:shadow-glow",
-  secondary: "border border-line-2 bg-white/[0.04] text-fg hover:bg-white/[0.08] hover:border-white/25",
-  ghost: "text-fg hover:bg-white/[0.06]",
+  primary: "bg-accent text-white hover:bg-accent-hover shadow-[0_8px_24px_-12px_rgb(0_113_227/0.6)] hover:shadow-glow",
+  secondary: "border border-line-2 bg-white text-fg hover:bg-black/[0.03] hover:border-black/25",
+  ghost: "text-fg hover:bg-black/[0.04]",
 } as const;
 
 export type ButtonSize = keyof typeof sizes;

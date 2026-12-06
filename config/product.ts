@@ -115,7 +115,7 @@ export const product = {
       shortName: "Transitions",
       description: "Move between shots with energy, from subtle cuts to bold camera moves.",
       examples: ["Camera transitions", "Seamless zoom", "Smooth cuts", "Spin & glitch"],
-      tint: "#F6C945",
+      tint: "#C2620A",
       showcase: {
         eyebrow: "Cinematic Transitions",
         title: "Cuts that carry momentum.",
@@ -136,7 +136,7 @@ export const product = {
       shortName: "LUTs & Color",
       description: "Ready-to-use color presets for cinematic, moody and vibrant looks.",
       examples: ["Cinematic grading", "Moody looks", "Vibrant looks", "Ready-to-use presets"],
-      tint: "#5FD4C6",
+      tint: "#0E7C72",
       showcase: {
         eyebrow: "LUTs & Color Presets",
         title: "A new look, in a few clicks.",
@@ -158,7 +158,7 @@ export const product = {
       shortName: "Sound Effects",
       description: "Punctuate cuts and motion with sound designed for video editing.",
       examples: ["Whooshes", "Hits", "Risers", "Impacts"],
-      tint: "#8FA8FF",
+      tint: "#4F46E5",
       showcase: {
         eyebrow: "Sound Effects",
         title: "Hear the edit land.",
@@ -179,7 +179,7 @@ export const product = {
       shortName: "VFX & Overlays",
       description: "Layer fire, smoke, light and particles over your footage for added depth.",
       examples: ["Fire", "Smoke", "Light leaks", "Particles", "Cinematic overlays"],
-      tint: "#FF8A4C",
+      tint: "#D93A1F",
       showcase: {
         eyebrow: "VFX & Overlays",
         title: "Atmosphere, layered on.",
@@ -200,7 +200,7 @@ export const product = {
       shortName: "Plugins & Tools",
       description: "Additional creative resources and tools for your editing workflow.",
       examples: ["Creative resources", "Workflow tools", "Advanced tools"],
-      tint: "#D9F36A",
+      tint: "#4D7C0F",
       showcase: {
         eyebrow: "Plugins & Advanced Tools",
         title: "Extra tools for the workflow.",

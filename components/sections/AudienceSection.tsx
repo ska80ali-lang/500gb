@@ -18,7 +18,7 @@ export function AudienceSection() {
           {product.audience.map((a, i) => {
             const Icon = icons[i % icons.length];
             return (
-              <li key={a.title} className="bg-ink p-6 transition-colors hover:bg-card md:p-8">
+              <li key={a.title} className="bg-white p-6 transition-colors hover:bg-ink-2 md:p-8">
                 <Icon aria-hidden className="size-6 text-accent" />
                 <h3 className="mt-5 text-lg font-semibold text-fg md:text-xl">{a.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{a.body}</p>

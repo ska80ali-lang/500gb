@@ -28,7 +28,7 @@ export function OfferSection() {
               const Icon = accessIcons[i % accessIcons.length];
               return (
                 <li key={a.title} className="flex gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-card text-accent">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
                     <Icon aria-hidden className="size-5" />
                   </span>
                   <div>
@@ -42,8 +42,8 @@ export function OfferSection() {
         </div>
 
         <div className="relative">
-          <div aria-hidden className="absolute -inset-6 -z-0 rounded-[2.5rem] bg-[radial-gradient(closest-side,rgb(246_201_69/0.16),transparent)] blur-xl" />
-          <div className="relative rounded-[2rem] border border-line-2 bg-[linear-gradient(180deg,#1d252a,#151b1f)] p-7 shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] sm:p-9">
+          <div aria-hidden className="absolute -inset-6 -z-0 rounded-[2.5rem] bg-[radial-gradient(closest-side,rgb(0_113_227/0.10),transparent)] blur-xl" />
+          <div className="relative rounded-[2rem] border border-line bg-white p-7 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.25)] sm:p-9">
             <p className="text-sm font-medium text-muted">{product.name}</p>
             <p className="mt-4 flex items-end gap-2">
               <span className="text-6xl font-semibold tracking-[-0.05em] text-fg md:text-7xl">{formatPrice()}</span>
@@ -54,7 +54,7 @@ export function OfferSection() {
             <ul className="mt-4 space-y-3">
               {includes.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[15px] text-fg/90">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent/15">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft">
                     <Check aria-hidden className="size-3.5 text-accent" />
                   </span>
                   {item}

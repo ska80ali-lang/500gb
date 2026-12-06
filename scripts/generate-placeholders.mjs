@@ -60,10 +60,10 @@ function transitions() {
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#2b2412"/><stop offset=".45" stop-color="#121315"/><stop offset="1" stop-color="#07080a"/></radialGradient>
-    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C945"/><stop offset=".6" stop-color="#ff9a3c"/><stop offset="1" stop-color="#D9F36A"/></linearGradient>
-    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F6C945"/></linearGradient>
-    <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d6"/><stop offset=".25" stop-color="#F6C945" stop-opacity=".9"/><stop offset="1" stop-color="#F6C945" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#0f1e33"/><stop offset=".45" stop-color="#121315"/><stop offset="1" stop-color="#07080a"/></radialGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2997FF"/><stop offset=".6" stop-color="#5e5ce6"/><stop offset="1" stop-color="#5EB0FF"/></linearGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#2997FF"/></linearGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e6f2ff"/><stop offset=".25" stop-color="#2997FF" stop-opacity=".9"/><stop offset="1" stop-color="#2997FF" stop-opacity="0"/></radialGradient>
     <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
     <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
   </defs>
@@ -138,7 +138,7 @@ function timeline() {
     { kind: "video" },
     { kind: "audio", color: "#8FA8FF", clips: [[230, 260], [560, 180], [900, 340], [1330, 230]] },
     { kind: "audio", color: "#5FD4C6", clips: [[320, 420], [820, 200], [1120, 300]] },
-    { kind: "audio", color: "#F6C945", clips: [[200, 150], [470, 230], [760, 160], [1010, 260], [1360, 180]] },
+    { kind: "audio", color: "#2997FF", clips: [[200, 150], [470, 230], [760, 160], [1010, 260], [1360, 180]] },
   ];
   let body = "";
   tracks.forEach((t, i) => {
@@ -166,8 +166,8 @@ function timeline() {
   <rect x="0" y="0" width="${W}" height="100" fill="#11161a"/>
   ${ruler}
   ${body}
-  <line x1="${ph}" y1="56" x2="${ph}" y2="${H}" stroke="#F6C945" stroke-width="3"/>
-  <path d="M${ph - 14} 44 h28 v14 l-14 14 l-14 -14 z" fill="#F6C945"/>
+  <line x1="${ph}" y1="56" x2="${ph}" y2="${H}" stroke="#2997FF" stroke-width="3"/>
+  <path d="M${ph - 14} 44 h28 v14 l-14 14 l-14 -14 z" fill="#2997FF"/>
 </svg>`;
 }
 
@@ -233,29 +233,29 @@ function vfx() {
 
 /* 5. Plugins & tools — generic tool panel */
 function tools() {
-  const swatches = ["#F6C945", "#5FD4C6", "#8FA8FF", "#FF8A4C", "#D9F36A", "#ff6fa8", "#b18cff", "#7fe3ff"];
+  const swatches = ["#2997FF", "#5FD4C6", "#8FA8FF", "#FF8A4C", "#5EB0FF", "#ff6fa8", "#b18cff", "#7fe3ff"];
   let presets = "";
   swatches.forEach((c, i) => {
     const x = 360 + (i % 4) * 190;
     const y = 690 + Math.floor(i / 4) * 140;
-    presets += `<rect x="${x}" y="${y}" width="170" height="120" rx="14" fill="#151b1f" stroke="${i === 0 ? "#F6C945" : "#ffffff"}" stroke-opacity="${i === 0 ? 1 : 0.1}" stroke-width="2"/><rect x="${x + 12}" y="${y + 12}" width="146" height="70" rx="8" fill="${c}" fill-opacity=".85"/><rect x="${x + 12}" y="${y + 94}" width="80" height="10" rx="5" fill="#3a454b"/>`;
+    presets += `<rect x="${x}" y="${y}" width="170" height="120" rx="14" fill="#151b1f" stroke="${i === 0 ? "#2997FF" : "#ffffff"}" stroke-opacity="${i === 0 ? 1 : 0.1}" stroke-width="2"/><rect x="${x + 12}" y="${y + 12}" width="146" height="70" rx="8" fill="${c}" fill-opacity=".85"/><rect x="${x + 12}" y="${y + 94}" width="80" height="10" rx="5" fill="#3a454b"/>`;
   });
   let list = "";
   for (let i = 0; i < 9; i++) {
     const y = 140 + i * 58;
-    list += `<rect x="50" y="${y}" width="230" height="44" rx="10" fill="${i === 2 ? "#232c31" : "transparent"}"/><rect x="66" y="${y + 14}" width="16" height="16" rx="4" fill="${i === 2 ? "#F6C945" : "#3a454b"}"/><rect x="96" y="${y + 17}" width="${90 + ((i * 37) % 90)}" height="10" rx="5" fill="${i === 2 ? "#cfd6d8" : "#3a454b"}"/>`;
+    list += `<rect x="50" y="${y}" width="230" height="44" rx="10" fill="${i === 2 ? "#232c31" : "transparent"}"/><rect x="66" y="${y + 14}" width="16" height="16" rx="4" fill="${i === 2 ? "#2997FF" : "#3a454b"}"/><rect x="96" y="${y + 17}" width="${90 + ((i * 37) % 90)}" height="10" rx="5" fill="${i === 2 ? "#cfd6d8" : "#3a454b"}"/>`;
   }
   let sliders = "";
   [0.7, 0.35, 0.55, 0.82, 0.25].forEach((v, i) => {
     const y = 180 + i * 86;
     const x0 = 1180;
     const w = 340;
-    sliders += `<rect x="${x0}" y="${y - 30}" width="${80 + i * 14}" height="10" rx="5" fill="#3a454b"/><rect x="${x0}" y="${y}" width="${w}" height="6" rx="3" fill="#2a3338"/><rect x="${x0}" y="${y}" width="${w * v}" height="6" rx="3" fill="${i % 2 ? "#5FD4C6" : "#D9F36A"}"/><circle cx="${x0 + w * v}" cy="${y + 3}" r="12" fill="#f5f7f7"/>`;
+    sliders += `<rect x="${x0}" y="${y - 30}" width="${80 + i * 14}" height="10" rx="5" fill="#3a454b"/><rect x="${x0}" y="${y}" width="${w}" height="6" rx="3" fill="#2a3338"/><rect x="${x0}" y="${y}" width="${w * v}" height="6" rx="3" fill="${i % 2 ? "#5FD4C6" : "#5EB0FF"}"/><circle cx="${x0 + w * v}" cy="${y + 3}" r="12" fill="#f5f7f7"/>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
     <linearGradient id="prev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b4a57"/><stop offset=".55" stop-color="#e0864a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
-    <radialGradient id="g" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="#D9F36A" stop-opacity=".18"/><stop offset="1" stop-color="#D9F36A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="#5EB0FF" stop-opacity=".18"/><stop offset="1" stop-color="#5EB0FF" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="100%" height="100%" fill="#07090b"/>
   <rect width="100%" height="100%" fill="url(#g)"/>
@@ -271,7 +271,7 @@ function tools() {
   <rect x="380" y="150" width="120" height="28" rx="14" fill="#000" fill-opacity=".45"/>
   ${presets}
   ${sliders}
-  <rect x="1180" y="640" width="340" height="56" rx="28" fill="#F6C945"/>
+  <rect x="1180" y="640" width="340" height="56" rx="28" fill="#2997FF"/>
   <rect x="1290" y="662" width="120" height="12" rx="6" fill="#090B0D"/>
   <circle cx="1230" cy="820" r="54" fill="none" stroke="#2a3338" stroke-width="12"/>
   <path d="M1230 766 A54 54 0 1 1 1176 820" fill="none" stroke="#8FA8FF" stroke-width="12" stroke-linecap="round"/>
@@ -289,7 +289,7 @@ function bonus() {
     const a = (i / 24) * Math.PI * 2 - Math.PI / 2;
     const r1 = 470;
     const r2 = i % 6 === 0 ? 420 : 440;
-    ticks += `<line x1="${c + Math.cos(a) * r1}" y1="${c + Math.sin(a) * r1}" x2="${c + Math.cos(a) * r2}" y2="${c + Math.sin(a) * r2}" stroke="${i % 6 === 0 ? "#F6C945" : "#ffffff"}" stroke-opacity="${i % 6 === 0 ? 1 : 0.35}" stroke-width="${i % 6 === 0 ? 8 : 4}" stroke-linecap="round"/>`;
+    ticks += `<line x1="${c + Math.cos(a) * r1}" y1="${c + Math.sin(a) * r1}" x2="${c + Math.cos(a) * r2}" y2="${c + Math.sin(a) * r2}" stroke="${i % 6 === 0 ? "#2997FF" : "#ffffff"}" stroke-opacity="${i % 6 === 0 ? 1 : 0.35}" stroke-width="${i % 6 === 0 ? 8 : 4}" stroke-linecap="round"/>`;
   }
   const card = (x, y, rot, accent, o) => `<g transform="rotate(${rot} ${x + 210} ${y + 130})" opacity="${o}">
     <rect x="${x}" y="${y}" width="420" height="260" rx="28" fill="#1d252a" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
@@ -302,8 +302,8 @@ function bonus() {
   </g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2a2410"/><stop offset=".6" stop-color="#121314"/><stop offset="1" stop-color="#0b0d0e"/></radialGradient>
-    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C945"/><stop offset="1" stop-color="#D9F36A"/></linearGradient>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#0f1e33"/><stop offset=".6" stop-color="#121314"/><stop offset="1" stop-color="#0b0d0e"/></radialGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2997FF"/><stop offset="1" stop-color="#5EB0FF"/></linearGradient>
   </defs>
   <rect width="100%" height="100%" fill="url(#bg)"/>
   <circle cx="${c}" cy="${c}" r="500" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="14"/>
@@ -311,7 +311,7 @@ function bonus() {
   ${ticks}
   ${card(390, 330, -10, "#8FA8FF", 0.55)}
   ${card(390, 470, 6, "#5FD4C6", 0.8)}
-  ${card(390, 610, -2, "#F6C945", 1)}
+  ${card(390, 610, -2, "#2997FF", 1)}
 </svg>`;
 }
 

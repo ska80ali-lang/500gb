@@ -18,20 +18,20 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "radial-gradient(ellipse 70% 60% at 50% 0%, rgba(246,201,69,0.22), #090B0D 70%)",
-          color: "#F5F7F7",
+          background: "linear-gradient(180deg, #FFFFFF 0%, #F5F5F7 100%)",
+          color: "#1D1D1F",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ display: "flex", background: "#F6C945", color: "#090B0D", fontSize: 26, fontWeight: 700, padding: "6px 12px", borderRadius: 10 }}>
+          <div style={{ display: "flex", background: "#1D1D1F", color: "#FFFFFF", fontSize: 26, fontWeight: 700, padding: "6px 12px", borderRadius: 10 }}>
             500
           </div>
-          <div style={{ display: "flex", fontSize: 28, color: "#AAB4B8" }}>Creator Editor Bundle</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#6E6E73" }}>Creator Editor Bundle</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 700, letterSpacing: -3, lineHeight: 1.05 }}>{product.name}</div>
-          <div style={{ display: "flex", fontSize: 32, color: "#AAB4B8", marginTop: 20 }}>
+          <div style={{ display: "flex", fontSize: 32, color: "#6E6E73", marginTop: 20 }}>
             Transitions · LUTs · Sound effects · VFX overlays · Tools
           </div>
         </div>
@@ -43,9 +43,9 @@ export default function OpengraphImage() {
                 display: "flex",
                 padding: "12px 22px",
                 borderRadius: 999,
-                border: "1px solid rgba(255,255,255,0.16)",
-                background: i === 3 ? "#F6C945" : "rgba(255,255,255,0.05)",
-                color: i === 3 ? "#090B0D" : "#F5F7F7",
+                border: i === 3 ? "1px solid #0071E3" : "1px solid rgba(0,0,0,0.12)",
+                background: i === 3 ? "#0071E3" : "#FFFFFF",
+                color: i === 3 ? "#FFFFFF" : "#1D1D1F",
                 fontWeight: 600,
               }}
             >

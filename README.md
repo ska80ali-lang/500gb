@@ -12,8 +12,8 @@ The page is one route (`/`) with these sections:
 
 | # | Section | File |
 |---|---|---|
-| 1 | Sticky header, mobile menu | `components/layout/Header.tsx`, `MobileMenu.tsx` |
-| 2 | Hero with a code-drawn "asset library" visual | `components/sections/HeroSection.tsx`, `HeroVisual.tsx` |
+| 1 | Sticky header (tablet and desktop only; hidden on phones) | `components/layout/Header.tsx` |
+| 2 | Split hero: headline and CTA on the left, a code-drawn 3D bundle box on the right | `components/sections/HeroSection.tsx`, `BundleBox.tsx` |
 | 3 | Key numbers strip | `StatsSection.tsx` |
 | 4 | What's inside (5 category cards) | `BundleOverviewSection.tsx` |
 | 5 | Visual showcase (image per category, LUT before/after slider) | `AssetShowcaseSection.tsx` |
@@ -26,7 +26,7 @@ The page is one route (`/`) with these sections:
 | 12 | Final CTA | `FinalCTASection.tsx` |
 | 13 | Footer with policy links | `components/layout/Footer.tsx` |
 
-Also included: a mobile sticky price bar (hides over pricing, FAQ, final CTA and footer; can be dismissed), a "purchase link available soon" notice, placeholder policy pages, a 404 page, an auto-generated social image, a sitemap and `robots.txt`.
+Also included: a mobile sticky price bar (hides over pricing, FAQ, final CTA and footer), a "purchase link available soon" notice, placeholder policy pages, a 404 page, an auto-generated social image, a sitemap and `robots.txt`.
 
 ## 2. Tech stack
 
@@ -37,7 +37,9 @@ Also included: a mobile sticky price bar (hides over pricing, FAQ, final CTA and
 - `next/image` for optimised images
 - `sharp` (dev only) to generate the placeholder illustrations
 
-Server components are the default. Only the interactive parts are client components: CTA button, notice, mobile menu, FAQ, sticky bar and before/after slider.
+Server components are the default. Only the interactive parts are client components: CTA button, notice, FAQ, sticky bar and before/after slider.
+
+**Colours:** the palette (white / `#F5F5F7` backgrounds, `#1D1D1F` text, `#0071E3` blue accent) is defined once in the `@theme` block of `app/globals.css`. Change a value there to restyle the whole site.
 
 ## 3. Folder structure
 
@@ -45,14 +47,14 @@ Server components are the default. Only the interactive parts are client compone
 app/
   layout.tsx            Root layout, fonts, SEO metadata
   page.tsx              The landing page (section order)
-  globals.css           Theme colours, base styles
+  globals.css           ★ Theme colours (Apple-style light palette), base styles
   opengraph-image.tsx   Social share image (generated from config)
   twitter-image.tsx
   icon.svg              Favicon
   robots.ts, sitemap.ts, not-found.tsx
   privacy-policy/, terms/, refund-policy/   Placeholder policy pages
 components/
-  layout/               Header, MobileMenu, Footer, Logo, PolicyPlaceholder
+  layout/               Header, Footer, Logo, PolicyPlaceholder
   sections/             One file per page section
   ui/                   CheckoutButton, CheckoutNotice, StickyMobileCTA, FAQItem,
                         AssetCard, AssetImage, BeforeAfter, SectionHeading, Button
@@ -100,7 +102,7 @@ Open `config/product.ts` and change one value:
 price: 39,
 ```
 
-Every price on the site reads from this value: hero button, offer card, sticky bar, final CTA, mobile menu and social image. It is formatted in Indian style (₹39, ₹1,499). The site never shows an original or crossed-out price, a discount, a countdown or a deadline.
+Every price on the site reads from this value: hero button, offer card, sticky bar, final CTA and social image. It is formatted in Indian style (₹39, ₹1,499). The site never shows an original or crossed-out price, a discount, a countdown or a deadline.
 
 ## 8. Update product text
 
@@ -134,7 +136,7 @@ Tips:
 - Use WebP or AVIF, about 1600 px wide (16:10) or 1200 px square. `next/image` serves resized versions automatically.
 - Only use images you own or are licensed to use. Don't use software logos or interface screenshots from unknown sources.
 - `npm run images` regenerates the placeholders and **overwrites** these files, so don't run it after adding real images.
-- The hero visual is drawn in code (`components/sections/HeroVisual.tsx`) and needs no image.
+- The hero bundle box is drawn in code (`components/sections/BundleBox.tsx`) and needs no image.
 - Social image: `app/opengraph-image.tsx` builds it from config. To use your own, delete that file and `app/twitter-image.tsx`, then add `app/opengraph-image.png` (1200×630).
 - Favicon: replace `app/icon.svg`, or add `app/icon.png`.
 
@@ -157,13 +159,15 @@ Checkout opens in the same tab. To open it in a new tab instead, set `checkoutOp
 
 ## 11. Site URL for SEO
 
-Set `NEXT_PUBLIC_SITE_URL` to your public domain, e.g. `https://www.yourdomain.com` with no trailing slash. It is used for the canonical URL, `sitemap.xml`, `robots.txt` and social-card URLs. On Vercel, if it isn't set, the project's production domain is used automatically.
+The site is configured for **https://editorbundle.vercel.app**. It is used for the canonical URL, `sitemap.xml`, `robots.txt` and social-card URLs.
+
+If you later connect a custom domain, set `NEXT_PUBLIC_SITE_URL` to it (e.g. `https://www.yourdomain.com`, no trailing slash) in Vercel and redeploy. You can also change the default in `config/site.ts`.
 
 ## 12. Deploy on Vercel
 
 1. Push this repository to GitHub.
-2. In Vercel, choose **Add New → Project**, import the repo, and keep the detected **Next.js** preset. The build command (`next build`) and output need no changes.
-3. Add the environment variables `NEXT_PUBLIC_SITE_URL` and, once you have it, `NEXT_PUBLIC_CHECKOUT_URL`.
+2. In Vercel (project URL: https://editorbundle.vercel.app), choose **Add New → Project**, import the repo, and keep the detected **Next.js** preset. The build command (`next build`) and output need no changes.
+3. Add the environment variable `NEXT_PUBLIC_CHECKOUT_URL` once you have it (and `NEXT_PUBLIC_SITE_URL` only for a custom domain).
 4. Deploy. Every asset is in `public/`, and no server secrets or API routes are required.
 
 ### Analytics (optional, later)
@@ -175,7 +179,7 @@ No tracking is installed and no IDs are invented. If you later add Google Analyt
 The page uses only the supplied product information. These items are still unknown and were **left out or written carefully**:
 
 - [ ] **Checkout URL:** add `NEXT_PUBLIC_CHECKOUT_URL` when ready.
-- [ ] **Public domain:** set `NEXT_PUBLIC_SITE_URL`.
+- [x] **Public domain:** `https://editorbundle.vercel.app` (set `NEXT_PUBLIC_SITE_URL` only if you move to a custom domain).
 - [ ] **Real preview images** for each category and the course bonus (section 9).
 - [ ] **Policy pages:** `/privacy-policy`, `/terms` and `/refund-policy` are clearly marked placeholders (and set to `noindex`). Replace them with your real policies.
 - [ ] **Support contact:** add an email or URL in `config/site.ts` → `contact` to show a Contact link. Until then, buyers are told to use the support details provided with their purchase.
