@@ -122,7 +122,7 @@ Navigation, SEO title and description, policy links, the support email (`contact
 
 ## 9. Add product images
 
-Real images are in `public/assets/hero/` and `public/assets/showcase/` (compressed WebP, 70–215 KB each; `next/image` then serves resized AVIF/WebP, about 20–55 KB per image on phones). Any slot whose `src` is `null` shows a **labelled placeholder** instead. The plugins slot is still a placeholder.
+Real images are in `public/assets/hero/` and `public/assets/showcase/` (compressed WebP, 70–215 KB each; `next/image` then serves resized AVIF/WebP, about 20–55 KB per image on phones). Any slot whose `src` is `null` shows a **labelled placeholder** instead.
 
 To add a real image:
 1. Put the file in `public/assets/` (for example `public/assets/transitions/preview.webp`).
@@ -183,8 +183,8 @@ The page uses only the supplied product information. These items are still unkno
 
 - [ ] **Checkout URL:** add `NEXT_PUBLIC_CHECKOUT_URL` when ready.
 - [x] **Public domain:** `https://editorbundle.vercel.app` (set `NEXT_PUBLIC_SITE_URL` only if you move to a custom domain).
-- [x] **Real preview images:** hero, transitions, LUT before/after, sound effects, VFX (section 9).
-- [ ] **Plugins & tools image:** held back. The supplied image names specific paid third-party plugins; add it only if those exact tools are legitimately included and licensed for redistribution.
+- [x] **Real preview images:** hero, transitions, LUT before/after, sound effects, VFX, plugins & tools (section 9).
+- [ ] **Plugins named in the plugins image:** make sure those tools are legitimately included and licensed for redistribution.
 - [x] **Policy pages:** written in `config/legal.ts`. Review them, especially the 7-day reporting window and the usage terms (whether individual assets carry their own licences).
 - [x] **Support email:** ska80ali@gmail.com (`config/site.ts` → `contact.email`).
 - [ ] **Course bonus — included or add-on?** The original checkout shows the course as a "bumper offer" checkbox. The page currently presents it as an advertised bonus. Confirm whether it is included at ₹39 or a separate add-on, and adjust `bonus` text in `config/product.ts` if needed.

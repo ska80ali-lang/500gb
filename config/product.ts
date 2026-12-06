@@ -221,8 +221,8 @@ export const product = {
         body: "Beyond the core asset packs, the bundle includes plugins, advanced tools and additional creative resources for editing workflows. Requirements vary by tool and software.",
         points: ["Editing workflow resources", "Creative tools", "Advanced tools, where included"],
         image: {
-          src: null,
-          alt: "Preview of a plugin or tool included in the bundle.",
+          src: "/assets/showcase/plugins-tools.webp",
+          alt: "Plugins and tools preview: color grading wheels, a plugins panel and a timeline with effects applied.",
           width: 1600,
           height: 1000,
           replaceWith: "A screenshot of a plugin or tool that is actually included in the bundle (16:10).",
