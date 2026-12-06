@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { site } from "@/config/site";
+import { getMetaPixelId } from "@/lib/metaPixel";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,6 +39,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const pixelId = getMetaPixelId();
   return (
     <html lang="en-IN" className={GeistSans.variable}>
       <body>
@@ -47,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        {pixelId && <MetaPixel pixelId={pixelId} />}
       </body>
     </html>
   );

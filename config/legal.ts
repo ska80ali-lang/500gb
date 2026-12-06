@@ -29,7 +29,8 @@ export const privacyPolicy: LegalDoc = {
       paragraphs: [
         "This website is an information page only. It has no sign-up, login or contact forms, and it does not ask you for personal details.",
         "Like most websites, our hosting provider may automatically record basic technical data (such as IP address, browser type and pages visited) in server logs for security and performance. We do not use this data to identify you.",
-        "This website does not currently use advertising or analytics tracking cookies. If we add analytics in future, this policy will be updated.",
+        "This website uses the Meta Pixel, an advertising tool from Meta (Facebook and Instagram). It uses cookies and similar technology to record that a browser visited this page and viewed the pricing section, so we can measure our ads and show them to people who may be interested. It does not collect your name, email or payment details on this website.",
+        "You can control ad personalisation in your Facebook or Instagram ad settings, and block or delete cookies in your browser settings.",
       ],
     },
     {
@@ -51,6 +52,7 @@ export const privacyPolicy: LegalDoc = {
         "To send your download link by email and WhatsApp and provide access to the product you purchased.",
         "To respond to support and refund requests.",
         "To keep this website secure and working properly.",
+        "To measure and improve our ads on Facebook and Instagram.",
       ],
       paragraphs: ["We do not sell, rent or trade your personal information."],
     },

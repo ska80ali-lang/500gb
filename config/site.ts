@@ -44,6 +44,14 @@ export const site = {
   ],
 
   /** Public support email (shown in the footer, FAQ and policy pages). */
+  /**
+   * Meta Pixel ID (digits only). The landing page sends only PageView and
+   * ViewContent; InitiateCheckout and Purchase come from the SuperProfile
+   * checkout, which uses the same pixel. Override with NEXT_PUBLIC_META_PIXEL_ID,
+   * or set to "" to turn the pixel off.
+   */
+  metaPixelId: (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "4582078558746632").trim(),
+
   contact: {
     email: "ska80ali@gmail.com",
     url: "",

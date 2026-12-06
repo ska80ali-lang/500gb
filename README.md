@@ -171,9 +171,14 @@ If you later connect a custom domain, set `NEXT_PUBLIC_SITE_URL` to it (e.g. `ht
 3. Add the environment variable `NEXT_PUBLIC_CHECKOUT_URL` once you have it (and `NEXT_PUBLIC_SITE_URL` only for a custom domain).
 4. Deploy. Every asset is in `public/`, and no server secrets or API routes are required.
 
-### Analytics (optional, later)
+### Meta Pixel
 
-No tracking is installed and no IDs are invented. If you later add Google Analytics, Google Tag Manager or Meta Pixel in `app/layout.tsx`, `lib/analytics.ts` will forward purchase-button clicks as a **click** event (`checkout_cta_click` / `CheckoutCtaClick`) with the button location. It never sends a "Purchase" event, because purchases happen on SuperProfile.
+The landing page loads the Meta Pixel (`config/site.ts` → `metaPixelId`, overridable with `NEXT_PUBLIC_META_PIXEL_ID`; set it to `""` to turn it off). It sends only two events:
+
+- **PageView**: on every page load and in-app page change.
+- **ViewContent**: once per visit, when the visitor scrolls to the pricing section (with value and currency).
+
+InitiateCheckout and Purchase are sent by the SuperProfile checkout, which uses the same pixel. Purchase buttons send nothing to the pixel, so nothing is counted twice. The Privacy Policy describes the pixel.
 
 ## 13. Details that need owner confirmation
 

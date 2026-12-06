@@ -11,10 +11,13 @@ import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
 import { CheckoutNotice } from "@/components/ui/CheckoutNotice";
 import { StickyMobileCTA } from "@/components/ui/StickyMobileCTA";
+import { ViewContentTracker } from "@/components/analytics/ViewContentTracker";
 
 export default function HomePage() {
+  // A real wrapper element lets Next.js scroll to the top when someone returns
+  // to this page from a policy page (it scrolls the first element into view).
   return (
-    <>
+    <div>
       <Header />
       <main id="main" className="overflow-x-clip">
         <HeroSection />
@@ -30,6 +33,7 @@ export default function HomePage() {
       <Footer />
       <StickyMobileCTA />
       <CheckoutNotice />
-    </>
+      <ViewContentTracker />
+    </div>
   );
 }
