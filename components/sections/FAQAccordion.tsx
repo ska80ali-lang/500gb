@@ -8,11 +8,12 @@ import { FAQItem } from "@/components/ui/FAQItem";
 export function FAQAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   return (
-    <div className="border-t border-line">
+    <div className="space-y-3">
       {faqs.map((f, i) => (
         <FAQItem
           key={f.question}
           id={`faq-${i}`}
+          number={i + 1}
           question={f.question}
           answer={f.answer}
           open={openIndex === i}

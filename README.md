@@ -96,12 +96,12 @@ npm run typecheck # TypeScript only
 Open `config/product.ts` and change one value:
 
 ```ts
-price: 39,
+price: 299,
 ```
 
 Every price on the site reads from this value: hero button, offer card, sticky bar, final CTA and social image.
 
-**Comparison price (hero only):** `compareAtPrice: 1999` shows ~~₹1,999~~ next to ₹39, under the "Launch price" tag. It matches the Sub Total shown on the SuperProfile checkout. Change it in `config/product.ts`, or set it to `null` to hide it. Use a genuine regular or earlier price: Indian consumer rules treat made-up reference prices as misleading. It is formatted in Indian style (₹39, ₹1,499). The site never shows a countdown, deadline or fake stock message.
+**Comparison price (hero only):** `compareAtPrice: 1999` shows ~~₹1,999~~ next to ₹299, under the "Launch price" tag. It matches the Sub Total shown on the SuperProfile checkout. Change it in `config/product.ts`, or set it to `null` to hide it. Use a genuine regular or earlier price: Indian consumer rules treat made-up reference prices as misleading. It is formatted in Indian style (₹299, ₹1,999). The site never shows a countdown, deadline or fake stock message.
 
 ## 8. Update product text
 
@@ -186,12 +186,12 @@ The page uses only the supplied product information. These items are still unkno
 - [ ] **Plugins named in the plugins image:** make sure those tools are legitimately included and licensed for redistribution.
 - [x] **Policy pages:** written in `config/legal.ts`. Review them, especially the 7-day reporting window and the usage terms (whether individual assets carry their own licences).
 - [x] **Support email:** ska80ali@gmail.com (`config/site.ts` → `contact.email`).
-- [ ] **Course bonus — included or add-on?** The original checkout shows the course as a "bumper offer" checkbox. The page currently presents it as an advertised bonus. Confirm whether it is included at ₹39 or a separate add-on, and adjust `bonus` text in `config/product.ts` if needed.
+- [ ] **Course bonus — included or add-on?** The original checkout shows the course as a "bumper offer" checkbox. The page currently presents it as an advertised bonus. Confirm whether it is included at ₹299 or a separate add-on, and adjust `bonus` text in `config/product.ts` if needed.
 - [ ] **Course bonus details:** names, modules, language, platform and access period are not stated anywhere.
 - [ ] **Delivery method:** how access is delivered (email, link, drive, etc.) is not stated.
 - [ ] **Plugins & tools:** specific names, versions and requirements are not stated.
 - [ ] **File formats and per-category counts:** not stated. Only the 500GB+ / 1,00,000+ totals are used.
 - [ ] **Compatibility:** shown as resources "for multiple editing workflows" with a disclaimer. No universal compatibility is claimed.
 - [ ] **Testimonials / social proof:** none are shown. Add only genuine, permissioned reviews.
-- [ ] **Price:** ₹39, with a hero comparison price of ₹1,999 (both from the SuperProfile page). Confirm them in `config/product.ts`.
+- [x] **Price:** ₹299, with a hero comparison price of ₹1,999 (set by the owner). Confirm them in `config/product.ts`.
 - [ ] **Social links:** add them in `config/site.ts` → `social` if wanted.

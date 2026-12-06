@@ -51,7 +51,7 @@ export const product = {
     "Transitions, LUTs, sound effects, VFX overlays and editing tools — a large collection of video-editing resources gathered into one creator-focused bundle.",
 
   /** Price in whole rupees. Change this one value to update every price on the site. */
-  price: 39,
+  price: 299,
   currency: "INR",
   locale: "en-IN",
 
@@ -67,7 +67,7 @@ export const product = {
   /** Label shown next to the price, taken from the supplied product page. */
   priceLabel: "Launch price",
   /**
-   * Struck-through comparison price shown in the hero only (e.g. ₹1,999 → ₹39).
+   * Struck-through comparison price shown in the hero only (e.g. ₹1,999 → ₹299).
    * Matches the "Sub Total ₹1,999" shown on the SuperProfile checkout.
    * Use a genuine regular/earlier price. Set to null to hide it.
    */
@@ -303,60 +303,64 @@ export type Product = typeof product;
 /** FAQ content. Answers are plain text; keep them accurate to confirmed facts. */
 export const faqs: { question: string; answer: string[] }[] = [
   {
-    question: "What is The 500GB Creator Editor Bundle?",
+    question: `Is this really worth ${formatPrice()}?`,
     answer: [
-      "It is a digital collection of video-editing resources — cinematic transitions, LUTs and color presets, sound effects, VFX assets and overlays, plus additional plugins and tools — brought together in one bundle.",
+      `For a one-time ${formatPrice()}${product.compareAtPrice ? ` (regular price ${formatPrice(product.compareAtPrice)})` : ""}, you get 500GB+ of editing assets: 1,00,000+ ready-to-use files across transitions, LUTs, sound effects, VFX overlays and plugins, plus a 24-hour video editing course bonus.`,
+      "No subscription and no hidden charges. You pay once and get lifetime access.",
+    ],
+  },
+  {
+    question: "How will I receive the files after purchase?",
+    answer: [
+      "You get instant access through download links right after payment. There is no waiting: you can start downloading immediately.",
+    ],
+  },
+  {
+    question: "Is this beginner-friendly?",
+    answer: [
+      "Yes. The assets are ready to use, and many are simple drag-and-drop, so even beginners can start using the transitions, LUTs and sound effects easily.",
+      "A few advanced assets may need basic knowledge of your editing software, such as importing files or applying a LUT.",
+    ],
+  },
+  {
+    question: "Which software does this work with?",
+    answer: [
+      "The bundle includes resources for all the popular editing apps, including Premiere Pro, After Effects, DaVinci Resolve, Final Cut Pro X, CapCut and VN Editor, and more.",
+      "Each asset’s compatibility depends on its file format and your software version.",
+    ],
+  },
+  {
+    question: "Do I need a powerful PC or laptop?",
+    answer: [
+      "Not necessarily. Most assets work on normal systems. Because this is a 500GB+ bundle, make sure you have enough storage space for the files you download.",
     ],
   },
   {
     question: "What is included in the bundle?",
     answer: [
-      "The bundle is organised around five categories: Cinematic Transitions, Professional LUTs & Color Presets, High-Quality Sound Effects, VFX Assets & Overlays, and Plugins & Advanced Tools. A 24-hour video editing course bonus is also advertised.",
+      "Five categories: Cinematic Transitions, Professional LUTs & Color Presets, High-Quality Sound Effects, VFX Assets & Overlays, and Plugins & Advanced Tools — 500GB+ in total, with 1,00,000+ ready-to-use files.",
     ],
   },
   {
-    question: "Which editing software does it support?",
+    question: "Is a course included?",
     answer: [
-      "The bundle includes resources for multiple editing workflows, including Adobe Premiere Pro, Adobe After Effects, DaVinci Resolve, Final Cut Pro X, CapCut and VN Editor.",
-      "Compatibility depends on the format of each individual asset and the software version.",
+      "Yes, a 24-hour video editing course bonus is advertised with the bundle. Detailed course contents are shared with your purchase.",
     ],
   },
   {
     question: "Will every asset work in every editing software?",
     answer: [
-      "No. No universal compatibility guarantee is made. Different assets come in different file formats, and whether a file works depends on that format, your software and its version.",
-    ],
-  },
-  {
-    question: "Is this suitable for beginners?",
-    answer: [
-      "Yes, beginners can explore the resources. Some assets may require basic knowledge of your editing software — for example, knowing how to import files, apply a LUT or place an overlay on your timeline.",
-    ],
-  },
-  {
-    question: "How much content is included?",
-    answer: ["The bundle is advertised as 500GB+ of assets with 1,00,000+ ready-to-use files."],
-  },
-  {
-    question: "Is a course included?",
-    answer: [
-      "Yes, a 24-hour video editing course bonus is advertised with the bundle. Detailed course contents can be confirmed from the product delivery information.",
-    ],
-  },
-  {
-    question: "How will I receive access?",
-    answer: [
-      "Purchases are completed on an external checkout page. Access is advertised as instant after purchase, and the access details are provided with your purchase.",
+      "No. Different assets come in different file formats, and whether a file works depends on that format, your software and its version. No universal compatibility guarantee is made.",
     ],
   },
   {
     question: "Is lifetime access included?",
-    answer: ["Yes. Lifetime access to the bundle is advertised, based on the product information."],
+    answer: ["Yes. You pay once and keep access to the bundle for life."],
   },
   {
-    question: "What should I do if I face a download or file issue?",
+    question: "What if I face any issue with the download or files?",
     answer: [
-      `Email ${site.contact.email} with your order details and a short description (a screenshot helps). We’ll help fix the issue, for example by sending a working link or replacement files.`,
+      `Contact support anytime at ${site.contact.email} with your order details and a short description (a screenshot helps). We’ll help you resolve any issue with access, downloads or usage.`,
     ],
   },
   {
