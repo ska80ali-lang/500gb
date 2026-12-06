@@ -188,7 +188,7 @@ The page uses only the supplied product information. These items are still unkno
 - [x] **Support email:** ska80ali@gmail.com (`config/site.ts` → `contact.email`).
 - [ ] **Course bonus — included or add-on?** The original checkout shows the course as a "bumper offer" checkbox. The page currently presents it as an advertised bonus. Confirm whether it is included at ₹299 or a separate add-on, and adjust `bonus` text in `config/product.ts` if needed.
 - [ ] **Course bonus details:** names, modules, language, platform and access period are not stated anywhere.
-- [ ] **Delivery method:** how access is delivered (email, link, drive, etc.) is not stated.
+- [x] **Delivery method:** instant download link after payment, also sent by WhatsApp and email (FAQ and Terms).
 - [ ] **Plugins & tools:** specific names, versions and requirements are not stated.
 - [ ] **File formats and per-category counts:** not stated. Only the 500GB+ / 1,00,000+ totals are used.
 - [ ] **Compatibility:** shown as resources "for multiple editing workflows" with a disclaimer. No universal compatibility is claimed.

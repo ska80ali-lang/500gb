@@ -306,27 +306,26 @@ export const faqs: { question: string; answer: string[] }[] = [
     question: `Is this really worth ${formatPrice()}?`,
     answer: [
       `For a one-time ${formatPrice()}${product.compareAtPrice ? ` (regular price ${formatPrice(product.compareAtPrice)})` : ""}, you get 500GB+ of editing assets: 1,00,000+ ready-to-use files across transitions, LUTs, sound effects, VFX overlays and plugins, plus a 24-hour video editing course bonus.`,
-      "No subscription and no hidden charges. You pay once and get lifetime access.",
+      "No subscription and no hidden charges. You pay once and keep lifetime access.",
     ],
   },
   {
     question: "How will I receive the files after purchase?",
     answer: [
-      "You get instant access through download links right after payment. There is no waiting: you can start downloading immediately.",
+      "Instantly. Right after payment you get access to the download links, and the link is also sent to your WhatsApp and email, so you can find it again anytime.",
     ],
   },
   {
     question: "Is this beginner-friendly?",
     answer: [
-      "Yes. The assets are ready to use, and many are simple drag-and-drop, so even beginners can start using the transitions, LUTs and sound effects easily.",
-      "A few advanced assets may need basic knowledge of your editing software, such as importing files or applying a LUT.",
+      "Yes. The assets are ready to use, and many are simple drag-and-drop, so even beginners can start with the transitions, LUTs and sound effects easily. A few advanced assets may need basic knowledge of your editing software.",
     ],
   },
   {
     question: "Which software does this work with?",
     answer: [
-      "The bundle includes resources for all the popular editing apps, including Premiere Pro, After Effects, DaVinci Resolve, Final Cut Pro X, CapCut and VN Editor, and more.",
-      "Each asset’s compatibility depends on its file format and your software version.",
+      "The bundle includes resources for popular editing apps, including Premiere Pro, After Effects, DaVinci Resolve, Final Cut Pro X, CapCut and VN Editor, and more.",
+      "Not every file works in every app: each asset’s compatibility depends on its file format and your software version.",
     ],
   },
   {
@@ -336,26 +335,10 @@ export const faqs: { question: string; answer: string[] }[] = [
     ],
   },
   {
-    question: "What is included in the bundle?",
-    answer: [
-      "Five categories: Cinematic Transitions, Professional LUTs & Color Presets, High-Quality Sound Effects, VFX Assets & Overlays, and Plugins & Advanced Tools — 500GB+ in total, with 1,00,000+ ready-to-use files.",
-    ],
-  },
-  {
-    question: "Is a course included?",
+    question: "Is the video editing course included?",
     answer: [
       "Yes, a 24-hour video editing course bonus is advertised with the bundle. Detailed course contents are shared with your purchase.",
     ],
-  },
-  {
-    question: "Will every asset work in every editing software?",
-    answer: [
-      "No. Different assets come in different file formats, and whether a file works depends on that format, your software and its version. No universal compatibility guarantee is made.",
-    ],
-  },
-  {
-    question: "Is lifetime access included?",
-    answer: ["Yes. You pay once and keep access to the bundle for life."],
   },
   {
     question: "What if I face any issue with the download or files?",
@@ -371,7 +354,7 @@ export const faqs: { question: string; answer: string[] }[] = [
   },
 ];
 
-/** Format a rupee amount using Indian number formatting, e.g. ₹39 or ₹1,499. */
+/** Format a rupee amount using Indian number formatting, e.g. ₹299 or ₹1,999. */
 export function formatPrice(amount: number = product.price): string {
   return new Intl.NumberFormat(product.locale, {
     style: "currency",

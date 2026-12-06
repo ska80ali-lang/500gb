@@ -36,7 +36,7 @@ export const privacyPolicy: LegalDoc = {
       heading: "Purchases and payments",
       paragraphs: [
         "Purchases are completed on an external checkout page provided by SuperProfile. The details you enter there (such as name, email address, phone number and payment information) are collected and processed by SuperProfile and its payment partners under their own privacy policies.",
-        "We never see or store your card, UPI or banking details. We may receive basic order information (such as your name, email address and order details) so that we can provide access and support.",
+        "We never see or store your card, UPI or banking details. We may receive basic order information (such as your name, email address, phone number and order details) so that we can send your download link by email and WhatsApp and provide support.",
       ],
     },
     {
@@ -48,7 +48,7 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "How we use information",
       list: [
-        "To provide access to the product you purchased.",
+        "To send your download link by email and WhatsApp and provide access to the product you purchased.",
         "To respond to support and refund requests.",
         "To keep this website secure and working properly.",
       ],
@@ -100,7 +100,7 @@ export const termsAndConditions: LegalDoc = {
     {
       heading: "Access and delivery",
       paragraphs: [
-        "Access details are provided after a successful purchase. Access is advertised as instant and lifetime. Please keep your purchase details and download access safe.",
+        "Access is instant after a successful purchase: you get the download link right away, and it is also sent to the email address and WhatsApp number used at checkout. Access is advertised as lifetime. Please keep your purchase details and download link safe.",
         `If you do not receive access, contact ${email} with your order details.`,
       ],
     },
