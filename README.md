@@ -102,7 +102,7 @@ price: 39,
 
 Every price on the site reads from this value: hero button, offer card, sticky bar, final CTA and social image.
 
-**Comparison price (hero only):** `compareAtPrice: 1999` shows ~~₹1,999~~ next to ₹39 with an automatic "Save 98%" badge and the "Launch price" tag. It matches the Sub Total shown on the SuperProfile checkout. Change it in `config/product.ts`, or set it to `null` to hide it. Use a genuine regular or earlier price: Indian consumer rules treat made-up reference prices as misleading. It is formatted in Indian style (₹39, ₹1,499). The site never shows a countdown, deadline or fake stock message.
+**Comparison price (hero only):** `compareAtPrice: 1999` shows ~~₹1,999~~ next to ₹39, under the "Launch price" tag. It matches the Sub Total shown on the SuperProfile checkout. Change it in `config/product.ts`, or set it to `null` to hide it. Use a genuine regular or earlier price: Indian consumer rules treat made-up reference prices as misleading. It is formatted in Indian style (₹39, ₹1,499). The site never shows a countdown, deadline or fake stock message.
 
 ## 8. Update product text
 

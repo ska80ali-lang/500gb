@@ -6,7 +6,6 @@ import { BundleBox } from "./BundleBox";
 
 export function HeroSection() {
   const compareAt = product.compareAtPrice && product.compareAtPrice > product.price ? product.compareAtPrice : null;
-  const savePercent = compareAt ? Math.round((1 - product.price / compareAt) * 100) : 0;
   const assurances = ["Instant access", "Lifetime access", `${product.bonus.hours}-hour course bonus`];
 
   return (
@@ -46,13 +45,10 @@ export function HeroSection() {
               <span className="sr-only">{product.priceLabel}: </span>
               <span className="text-5xl font-bold tracking-[-0.04em] text-fg md:text-6xl">{formatPrice()}</span>
               {compareAt && (
-                <>
-                  <s className="text-2xl font-semibold text-muted decoration-[#d70015]/70 decoration-2 md:text-[1.75rem]">
-                    <span className="sr-only">Regular price </span>
-                    {formatPrice(compareAt)}
-                  </s>
-                  <span className="rounded-full bg-[#34c759]/15 px-2.5 py-1 text-[13px] font-bold text-[#1a7f37]">Save {savePercent}%</span>
-                </>
+                <s className="text-2xl font-semibold text-muted decoration-[#d70015]/70 decoration-2 md:text-[1.75rem]">
+                  <span className="sr-only">Regular price </span>
+                  {formatPrice(compareAt)}
+                </s>
               )}
             </p>
           </div>
