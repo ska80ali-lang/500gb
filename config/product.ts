@@ -44,8 +44,8 @@ export type AssetCategory = {
 };
 
 export const product = {
-  name: "The 500GB Creator Editor Bundle",
-  shortName: "Creator Editor Bundle",
+  name: "The 500GB Mega Editing Bundle",
+  shortName: "Mega Editing Bundle",
   tagline: "The Ultimate Video Editing Assets Mega Bundle",
   description:
     "Transitions, LUTs, sound effects, VFX overlays and editing tools — a large collection of video-editing resources gathered into one creator-focused bundle.",
@@ -245,7 +245,7 @@ export const product = {
   /** Hero product mockup (transparent background). Set `src` to null to show the code-drawn box instead. */
   heroImage: {
     src: "/assets/hero/bundle-box.webp",
-    alt: "The 500GB+ Creator Editor Bundle product box, showing transitions, LUTs and presets, sound effects, VFX and overlays, and plugins and tools.",
+    alt: "The 500GB+ editing bundle product box, showing transitions, LUTs and presets, sound effects, VFX and overlays, and plugins and tools.",
     width: 925,
     height: 1386,
     replaceWith: "Transparent PNG of the bundle box or cover (about 1200×1500).",

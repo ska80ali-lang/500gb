@@ -84,7 +84,7 @@ export function BundleBox() {
                   500<span className="text-[#5eb0ff]">GB</span>
                   <span className="text-white/60">+</span>
                 </p>
-                <p className="mt-2 text-[13px] font-medium text-white/85">Creator Editor Bundle</p>
+                <p className="mt-2 text-[13px] font-medium text-white/85">Mega Editing Bundle</p>
                 <p className="text-[11px] text-white/50">{product.stats.files.value} ready-to-use files</p>
 
                 <div className="mt-auto grid grid-cols-3 gap-1.5">
@@ -106,7 +106,7 @@ export function BundleBox() {
               style={{ width: D, height: H, left: W / 2 - D / 2, transform: `rotateY(90deg) translateZ(${W / 2}px)` }}
             >
               <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.3em] text-white/45 [writing-mode:vertical-rl]">
-                The 500GB Creator Editor Bundle
+                The 500GB Mega Editing Bundle
               </span>
             </div>
 

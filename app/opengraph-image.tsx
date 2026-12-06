@@ -27,7 +27,7 @@ export default function OpengraphImage() {
           <div style={{ display: "flex", background: "#1D1D1F", color: "#FFFFFF", fontSize: 26, fontWeight: 700, padding: "6px 12px", borderRadius: 10 }}>
             500
           </div>
-          <div style={{ display: "flex", fontSize: 28, color: "#6E6E73" }}>Creator Editor Bundle</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#6E6E73" }}>Mega Editing Bundle</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 700, letterSpacing: -3, lineHeight: 1.05 }}>{product.name}</div>

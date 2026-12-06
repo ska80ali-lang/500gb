@@ -15,14 +15,14 @@ function normaliseSiteUrl(raw: string | undefined): string {
 }
 
 export const site = {
-  brand: "Creator Editor Bundle",
+  brand: "Mega Editing Bundle",
   /** Public site address used for canonical URL, sitemap and social cards. Defaults to https://editorbundle.vercel.app; override with NEXT_PUBLIC_SITE_URL (e.g. a custom domain). */
   url: normaliseSiteUrl(
     process.env.NEXT_PUBLIC_SITE_URL ||
       (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined),
   ),
   seo: {
-    title: "The 500GB Creator Editor Bundle | Video Editing Assets",
+    title: "The 500GB Mega Editing Bundle | Video Editing Assets",
     description:
       "Explore a large collection of video editing resources, including transitions, LUTs, sound effects, VFX overlays and more, in one creator-focused bundle.",
   },

@@ -1,6 +1,6 @@
-# The 500GB Creator Editor Bundle: Landing Page
+# The 500GB Mega Editing Bundle: Landing Page
 
-A premium, mobile-first landing page for **The 500GB Creator Editor Bundle**, a large collection of video-editing assets. The page explains the bundle and sends interested visitors to an **external SuperProfile checkout**.
+A premium, mobile-first landing page for **The 500GB Mega Editing Bundle**, a large collection of video-editing assets. The page explains the bundle and sends interested visitors to an **external SuperProfile checkout**.
 
 > **This project is only a landing page.** It has no checkout, payment, cart, order form, customer form, login or download system, and no video player. Every purchase button links to one configurable checkout URL.
 
