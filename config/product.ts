@@ -5,7 +5,8 @@
  * or FAQ. Components read from here; nothing below is duplicated elsewhere.
  *
  * Only include facts the owner has confirmed. Do not add asset counts per
- * category, file formats, plugin names or course details unless confirmed.
+ * category, file formats or plugin names unless confirmed. The video editing
+ * course is a separate, optional add-on at checkout: never present it as included.
  */
 
 import { site } from "./site";
@@ -77,20 +78,20 @@ export const product = {
     size: { value: "500GB+", label: "Premium editing assets" },
     files: { value: "1,00,000+", label: "Ready-to-use files" },
     platforms: { value: "6", label: "Listed editing platforms" },
-    bonus: { value: "24 hrs", label: "Video editing course bonus" },
+    lifetime: { value: "Lifetime", label: "Access — pay once" },
   },
 
-  bonus: {
-    hours: 24,
-    title: "Video Editing Courses",
-    summary:
-      "A 24-hour video editing course bonus is advertised with this bundle. Detailed course contents can be confirmed from the product delivery information.",
-  },
+  /** "How it works" steps: what happens after someone clicks a purchase button. */
+  steps: [
+    { title: "Pay once", body: "Tap “Get the Bundle” and complete a one-time payment on the secure SuperProfile checkout." },
+    { title: "Get your link instantly", body: "Your download link appears right after payment, and is also sent to your WhatsApp and email." },
+    { title: "Download & start editing", body: "Download the files and drop them into your next edit. Your link stays available for lifetime access." },
+  ],
 
   access: [
     {
       title: "Instant access",
-      body: "Access is advertised as instant after you purchase through the external checkout.",
+      body: "Your download link arrives right after payment, on screen and on WhatsApp and email.",
     },
     {
       title: "Lifetime access",
@@ -98,7 +99,7 @@ export const product = {
     },
     {
       title: "No hidden charges",
-      body: "The bundle is advertised with no hidden charges.",
+      body: "One-time payment for the bundle. No subscription, no renewals.",
     },
   ],
 
@@ -305,7 +306,7 @@ export const faqs: { question: string; answer: string[] }[] = [
   {
     question: `Is this really worth ${formatPrice()}?`,
     answer: [
-      `For a one-time ${formatPrice()}${product.compareAtPrice ? ` (regular price ${formatPrice(product.compareAtPrice)})` : ""}, you get 500GB+ of editing assets: 1,00,000+ ready-to-use files across transitions, LUTs, sound effects, VFX overlays and plugins, plus a 24-hour video editing course bonus.`,
+      `For a one-time ${formatPrice()}${product.compareAtPrice ? ` (regular price ${formatPrice(product.compareAtPrice)})` : ""}, you get 500GB+ of editing assets: 1,00,000+ ready-to-use files across transitions, LUTs, sound effects, VFX overlays and plugins.`,
       "No subscription and no hidden charges. You pay once and keep lifetime access.",
     ],
   },
@@ -335,9 +336,9 @@ export const faqs: { question: string; answer: string[] }[] = [
     ],
   },
   {
-    question: "Is the video editing course included?",
+    question: "Is a video editing course included?",
     answer: [
-      "Yes, a 24-hour video editing course bonus is advertised with the bundle. Detailed course contents are shared with your purchase.",
+      `No, the course is not part of the ${formatPrice()} bundle. If you want it, you can add it as an optional extra on the checkout page.`,
     ],
   },
   {

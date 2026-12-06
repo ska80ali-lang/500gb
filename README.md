@@ -19,7 +19,7 @@ The page is one route (`/`) with these sections:
 | 5 | "Stop searching" comparison and a mid-page CTA | `BenefitsSection.tsx` |
 | 6 | Software compatibility, with disclaimer | `CompatibilitySection.tsx` |
 | 7 | Who it's for | `AudienceSection.tsx` |
-| 8 | 24-hour course bonus | `BonusSection.tsx` |
+| 8 | How it works: pay → instant link (WhatsApp & email) → download | `HowItWorksSection.tsx` |
 | 9 | Access & pricing (offer card) | `OfferSection.tsx` |
 | 10 | FAQ accordion | `FAQSection.tsx`, `FAQAccordion.tsx` |
 | 11 | Final CTA | `FinalCTASection.tsx` |
@@ -111,7 +111,7 @@ All product copy is in `config/product.ts`:
 - `stats` (500GB+, 1,00,000+, 6 platforms, 24 hrs)
 - `categories`: name, description, examples, showcase heading, body, points and image for each
 - `software` and `compatibilityDisclaimer`
-- `comparison` (without/with lists), `audience`, `access`, `bonus`, `priceLabel`
+- `comparison` (without/with lists), `audience`, `access`, `steps` (How it works), `priceLabel`
 - `cta`: button labels and the "available soon" message
 - `faqs`: questions and answers
 
@@ -138,7 +138,7 @@ To add a real image:
 
 Use WebP or AVIF at about 1600×1000 px. `next/image` serves resized versions automatically. Only use images you own or are licensed to use.
 
-Hero image: `product.heroImage` (transparent WebP). Set its `src` to `null` to fall back to the code-drawn box in `components/sections/BundleBox.tsx`. The small tile artwork in that fallback box (`components/ui/AssetArt.tsx`) and the 24-hour bonus dial (`components/sections/BonusSection.tsx`) are drawn in code and need no image files.
+Hero image: `product.heroImage` (transparent WebP). Set its `src` to `null` to fall back to the code-drawn box in `components/sections/BundleBox.tsx`. The small tile artwork in that fallback box (`components/ui/AssetArt.tsx`) is drawn in code and need no image files.
 
 Social image: `app/opengraph-image.tsx` builds it from config. To use your own, delete that file and `app/twitter-image.tsx`, then add `app/opengraph-image.png` (1200×630). Favicon: replace `app/icon.svg`.
 
@@ -186,8 +186,7 @@ The page uses only the supplied product information. These items are still unkno
 - [ ] **Plugins named in the plugins image:** make sure those tools are legitimately included and licensed for redistribution.
 - [x] **Policy pages:** written in `config/legal.ts`. Review them, especially the 7-day reporting window and the usage terms (whether individual assets carry their own licences).
 - [x] **Support email:** ska80ali@gmail.com (`config/site.ts` → `contact.email`).
-- [ ] **Course bonus — included or add-on?** The original checkout shows the course as a "bumper offer" checkbox. The page currently presents it as an advertised bonus. Confirm whether it is included at ₹299 or a separate add-on, and adjust `bonus` text in `config/product.ts` if needed.
-- [ ] **Course bonus details:** names, modules, language, platform and access period are not stated anywhere.
+- [x] **Video editing course:** a separate, optional add-on at checkout. The site never presents it as included; one FAQ answer and the Terms say it is sold separately.
 - [x] **Delivery method:** instant download link after payment, also sent by WhatsApp and email (FAQ and Terms).
 - [ ] **Plugins & tools:** specific names, versions and requirements are not stated.
 - [ ] **File formats and per-category counts:** not stated. Only the 500GB+ / 1,00,000+ totals are used.

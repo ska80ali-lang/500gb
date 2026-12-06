@@ -36,7 +36,7 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 20, fontSize: 30 }}>
-          {[product.stats.size.value, `${product.stats.files.value} files`, `${product.bonus.hours}h course bonus`, formatPrice()].map((t, i) => (
+          {[product.stats.size.value, `${product.stats.files.value} files`, "Lifetime access", formatPrice()].map((t, i) => (
             <div
               key={t}
               style={{

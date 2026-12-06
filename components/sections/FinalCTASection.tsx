@@ -14,14 +14,13 @@ export function FinalCTASection() {
               Give your next edit a <span className="text-brand-light">professional upgrade.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-[#a1a1a6] md:text-lg">
-              Transitions, color presets, sound effects, overlays and tools — brought together in one bundle, with a{" "}
-              {product.bonus.hours}-hour course bonus.
+              Transitions, color presets, sound effects, overlays and tools — brought together in one bundle.
             </p>
             <div className="mt-8 flex flex-col items-center gap-3">
               <CheckoutButton location="final_cta" size="lg" className="w-full sm:w-auto sm:px-10">
                 {product.cta.final} · {formatPrice()}
               </CheckoutButton>
-              <p className="text-sm text-[#a1a1a6]">Instant access · Lifetime access</p>
+              <p className="text-sm text-[#a1a1a6]">Instant link on WhatsApp & email · Lifetime access</p>
             </div>
           </div>
         </div>

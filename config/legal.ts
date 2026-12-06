@@ -133,9 +133,9 @@ export const termsAndConditions: LegalDoc = {
       ],
     },
     {
-      heading: "Bonus content",
+      heading: "Optional add-ons",
       paragraphs: [
-        "Any bonus content (such as the advertised video editing courses) is provided as described at the time of purchase. Detailed contents are confirmed in the product delivery information.",
+        "Any optional add-on offered at checkout (such as a video editing course) is not part of the bundle and is sold separately. It is provided only if you choose and pay for it, as described on the checkout page at the time of purchase.",
       ],
     },
     {

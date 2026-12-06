@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Files, GraduationCap, Infinity as InfinityIcon } from "lucide-react";
+import { Files, Infinity as InfinityIcon, Send } from "lucide-react";
 import { product } from "@/config/product";
 import { AssetArt as TileArt, type ArtKind as Art } from "@/components/ui/AssetArt";
 
@@ -122,7 +122,7 @@ export function BundleBox() {
 
       {/* floating facts */}
       <Chip icon={Files} title={product.stats.files.value} delay="-1s" sub="Ready-to-use files" className="right-0 top-[3%] sm:left-0 sm:right-auto sm:top-[12%]" />
-      <Chip icon={GraduationCap} title={`${product.bonus.hours}-hour bonus`} delay="-2.6s" sub="Video editing courses" className="left-0 top-[52%] sm:left-auto sm:right-0 sm:top-[46%]" />
+      <Chip icon={Send} title="Instant delivery" delay="-2.6s" sub="WhatsApp & email" className="left-0 top-[52%] sm:left-auto sm:right-0 sm:top-[46%]" />
       <Chip icon={InfinityIcon} title="Lifetime access" delay="-4s" sub="As advertised" className="bottom-[3%] right-[2%] sm:left-[4%] sm:right-auto sm:bottom-[4%]" />
     </div>
   );

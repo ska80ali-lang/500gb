@@ -6,7 +6,7 @@ import { BundleBox } from "./BundleBox";
 
 export function HeroSection() {
   const compareAt = product.compareAtPrice && product.compareAtPrice > product.price ? product.compareAtPrice : null;
-  const assurances = ["Instant access", "Lifetime access", `${product.bonus.hours}-hour course bonus`];
+  const assurances = ["Instant access", "Lifetime access", "One-time payment"];
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden bg-white">

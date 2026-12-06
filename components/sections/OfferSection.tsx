@@ -9,7 +9,7 @@ export function OfferSection() {
     `${product.stats.size.value} of editing assets`,
     `${product.stats.files.value} ready-to-use files`,
     ...product.categories.map((c) => c.name),
-    `Bonus: ${product.bonus.hours}-hour video editing courses`,
+    "Lifetime access",
   ];
 
   return (
@@ -21,7 +21,7 @@ export function OfferSection() {
             Everything in the bundle. <span className="text-brand">One small price.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-muted md:text-xl lg:mx-0">
-            After purchasing through the external checkout, access is advertised as instant, with lifetime access to the bundle.
+            Pay once on the secure checkout and get your download link instantly — on WhatsApp and email too — with lifetime access.
           </p>
           <ul className="mx-auto mt-8 max-w-md space-y-3 text-left lg:mx-0">
             {product.access.map((a, i) => {
