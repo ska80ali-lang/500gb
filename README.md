@@ -19,11 +19,10 @@ The page is one route (`/`) with these sections:
 | 5 | "Stop searching" comparison and a mid-page CTA | `BenefitsSection.tsx` |
 | 6 | Software compatibility, with disclaimer | `CompatibilitySection.tsx` |
 | 7 | Who it's for | `AudienceSection.tsx` |
-| 8 | How it works: pay → instant link (WhatsApp & email) → download | `HowItWorksSection.tsx` |
-| 9 | Access & pricing (offer card) | `OfferSection.tsx` |
-| 10 | FAQ accordion | `FAQSection.tsx`, `FAQAccordion.tsx` |
-| 11 | Final CTA | `FinalCTASection.tsx` |
-| 12 | Footer with policy links | `components/layout/Footer.tsx` |
+| 8 | Access & pricing (offer card) | `OfferSection.tsx` |
+| 9 | FAQ accordion | `FAQSection.tsx`, `FAQAccordion.tsx` |
+| 10 | Final CTA | `FinalCTASection.tsx` |
+| 11 | Footer with policy links | `components/layout/Footer.tsx` |
 
 Also included: a mobile sticky price bar (hides over pricing, FAQ, final CTA and footer), a "purchase link available soon" notice, Privacy / Terms / Refund pages, a support email, a 404 page, an auto-generated social image, a sitemap and `robots.txt`.
 
@@ -111,7 +110,7 @@ All product copy is in `config/product.ts`:
 - `stats` (500GB+, 1,00,000+, 6 platforms, 24 hrs)
 - `categories`: name, description, examples, showcase heading, body, points and image for each
 - `software` and `compatibilityDisclaimer`
-- `comparison` (without/with lists), `audience`, `access`, `steps` (How it works), `priceLabel`
+- `comparison` (without/with lists), `audience`, `access`, `priceLabel`
 - `cta`: button labels and the "available soon" message
 - `faqs`: questions and answers
 

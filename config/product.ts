@@ -81,13 +81,6 @@ export const product = {
     lifetime: { value: "Lifetime", label: "Access — pay once" },
   },
 
-  /** "How it works" steps: what happens after someone clicks a purchase button. */
-  steps: [
-    { title: "Pay once", body: "Tap “Get the Bundle” and complete a one-time payment on the secure SuperProfile checkout." },
-    { title: "Get your link instantly", body: "Your download link appears right after payment, and is also sent to your WhatsApp and email." },
-    { title: "Download & start editing", body: "Download the files and drop them into your next edit. Your link stays available for lifetime access." },
-  ],
-
   access: [
     {
       title: "Instant access",

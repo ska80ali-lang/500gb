@@ -6,7 +6,6 @@ import { AssetShowcaseSection } from "@/components/sections/AssetShowcaseSection
 import { BenefitsSection } from "@/components/sections/BenefitsSection";
 import { CompatibilitySection } from "@/components/sections/CompatibilitySection";
 import { AudienceSection } from "@/components/sections/AudienceSection";
-import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { OfferSection } from "@/components/sections/OfferSection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
@@ -24,7 +23,6 @@ export default function HomePage() {
         <BenefitsSection />
         <CompatibilitySection />
         <AudienceSection />
-        <HowItWorksSection />
         <OfferSection />
         <FAQSection />
         <FinalCTASection />
