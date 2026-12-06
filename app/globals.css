@@ -159,6 +159,44 @@
   }
 }
 
+/* Hero mockup: gentle floating. Uses the individual `translate` / `scale`
+   properties so it never conflicts with layout transforms. */
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+@keyframes float-shadow {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  50% {
+    scale: 0.85;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-shadow {
+    animation: float-shadow 6s ease-in-out infinite;
+  }
+
+  .animate-float-chip {
+    animation: float 5s ease-in-out infinite;
+  }
+}
+
 @keyframes toast-in {
   from {
     opacity: 0;

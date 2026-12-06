@@ -21,10 +21,11 @@ const W = 300;
 const H = 380;
 const D = 64;
 
-function Chip({ icon: Icon, title, sub, className }: { icon: typeof Files; title: string; sub: string; className: string }) {
+function Chip({ icon: Icon, title, sub, className, delay }: { icon: typeof Files; title: string; sub: string; className: string; delay: string }) {
   return (
     <div
-      className={`absolute z-10 flex items-center gap-2 rounded-xl border border-line bg-white/90 py-1.5 pl-1.5 pr-3 shadow-[0_12px_30px_-12px_rgb(0_0_0/0.35)] backdrop-blur sm:gap-3 sm:rounded-2xl sm:py-2.5 sm:pl-2.5 sm:pr-4 ${className}`}
+      style={{ animationDelay: delay }}
+      className={`animate-float-chip absolute z-10 flex items-center gap-2 rounded-xl border border-line bg-white/90 py-1.5 pl-1.5 pr-3 shadow-[0_12px_30px_-12px_rgb(0_0_0/0.35)] backdrop-blur sm:gap-3 sm:rounded-2xl sm:py-2.5 sm:pl-2.5 sm:pr-4 ${className}`}
     >
       <span className="grid size-7 place-items-center rounded-lg bg-accent-soft text-accent sm:size-9 sm:rounded-xl">
         <Icon className="size-4 sm:size-[18px]" />
@@ -42,10 +43,10 @@ export function BundleBox() {
     <div aria-hidden className="relative mx-auto h-[350px] w-full max-w-[520px] min-[400px]:h-[390px] sm:h-[480px] lg:h-[540px]">
       {/* soft floor light + shadow */}
       <div className="absolute inset-x-[8%] bottom-[6%] h-[30%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(0_113_227/0.16),transparent)] blur-2xl" />
-      <div className="absolute bottom-[11%] left-1/2 h-8 w-[52%] -translate-x-[46%] rounded-[50%] bg-black/35 blur-xl" />
+      <div className="animate-float-shadow absolute bottom-[11%] left-1/2 h-8 w-[52%] -translate-x-[46%] rounded-[50%] bg-black/35 blur-xl" />
 
       {/* the box */}
-      <div className="absolute left-1/2 top-1/2 [perspective:1400px]" style={{ width: W, height: H, marginLeft: -W / 2, marginTop: -H / 2 - 8 }}>
+      <div className="animate-float absolute left-1/2 top-1/2 [perspective:1400px]" style={{ width: W, height: H, marginLeft: -W / 2, marginTop: -H / 2 - 8 }}>
         <div className="scale-[0.74] min-[400px]:scale-[0.82] sm:scale-95 lg:scale-105">
           <div
             className="relative [transform-style:preserve-3d]"
@@ -103,9 +104,9 @@ export function BundleBox() {
       </div>
 
       {/* floating facts */}
-      <Chip icon={Files} title={product.stats.files.value} sub="Ready-to-use files" className="right-0 top-[3%] sm:left-0 sm:right-auto sm:top-[12%]" />
-      <Chip icon={GraduationCap} title={`${product.bonus.hours}-hour bonus`} sub="Video editing courses" className="left-0 top-[52%] sm:left-auto sm:right-0 sm:top-[46%]" />
-      <Chip icon={InfinityIcon} title="Lifetime access" sub="As advertised" className="bottom-[3%] right-[2%] sm:left-[4%] sm:right-auto sm:bottom-[4%]" />
+      <Chip icon={Files} title={product.stats.files.value} delay="-1s" sub="Ready-to-use files" className="right-0 top-[3%] sm:left-0 sm:right-auto sm:top-[12%]" />
+      <Chip icon={GraduationCap} title={`${product.bonus.hours}-hour bonus`} delay="-2.6s" sub="Video editing courses" className="left-0 top-[52%] sm:left-auto sm:right-0 sm:top-[46%]" />
+      <Chip icon={InfinityIcon} title="Lifetime access" delay="-4s" sub="As advertised" className="bottom-[3%] right-[2%] sm:left-[4%] sm:right-auto sm:bottom-[4%]" />
     </div>
   );
 }

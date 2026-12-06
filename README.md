@@ -13,7 +13,7 @@ The page is one route (`/`) with these sections:
 | # | Section | File |
 |---|---|---|
 | 1 | Sticky header (tablet and desktop only; hidden on phones) | `components/layout/Header.tsx` |
-| 2 | Split hero: headline and CTA on the left, a code-drawn 3D bundle box on the right | `components/sections/HeroSection.tsx`, `BundleBox.tsx` |
+| 2 | Split hero: headline and CTA on the left, a code-drawn 3D bundle box (gently floating, with floating fact chips) on the right | `components/sections/HeroSection.tsx`, `BundleBox.tsx` |
 | 3 | Key numbers strip | `StatsSection.tsx` |
 | 4 | What's inside (5 category cards) | `BundleOverviewSection.tsx` |
 | 5 | Visual showcase (image per category, LUT before/after slider) | `AssetShowcaseSection.tsx` |
