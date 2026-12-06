@@ -2,7 +2,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { StatsSection } from "@/components/sections/StatsSection";
-import { BundleOverviewSection } from "@/components/sections/BundleOverviewSection";
 import { AssetShowcaseSection } from "@/components/sections/AssetShowcaseSection";
 import { BenefitsSection } from "@/components/sections/BenefitsSection";
 import { CompatibilitySection } from "@/components/sections/CompatibilitySection";
@@ -21,7 +20,6 @@ export default function HomePage() {
       <main id="main" className="overflow-x-clip">
         <HeroSection />
         <StatsSection />
-        <BundleOverviewSection />
         <AssetShowcaseSection />
         <BenefitsSection />
         <CompatibilitySection />

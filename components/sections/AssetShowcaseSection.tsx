@@ -9,18 +9,35 @@ const imageSizes = "(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw";
 
 export function AssetShowcaseSection() {
   return (
-    <section aria-labelledby="showcase-title" className="section bg-ink-2">
+    <section id="inside" aria-labelledby="inside-title" className="section bg-ink-2">
       <div className="container-page">
         <SectionHeading
-          id="showcase-title"
-          eyebrow="A closer look"
+          id="inside-title"
+          eyebrow="What’s inside"
           title={
             <>
-              See what each <span className="text-brand">category brings.</span>
+              Five categories. <span className="text-brand">One library.</span>
             </>
           }
-          intro="A closer look at the kind of resources in each part of the bundle."
+          intro="The resources editors reach for most — from the first cut to the final sound hit — collected in one bundle."
         />
+
+        {/* quick jump to each category */}
+        <nav aria-label="Bundle categories" className="mt-8 flex flex-wrap justify-center gap-2">
+          {product.categories.map((c) => {
+            const Icon = categoryIcons[c.id];
+            return (
+              <a
+                key={c.id}
+                href={`#preview-${c.id}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-fg shadow-sm transition-colors hover:border-line-2"
+              >
+                <Icon aria-hidden className="size-4" style={{ color: c.tint }} />
+                {c.shortName}
+              </a>
+            );
+          })}
+        </nav>
 
         <div className="mt-10 space-y-14 md:mt-16 md:space-y-20">
           {product.categories.map((c, i) => {

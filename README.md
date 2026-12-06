@@ -15,16 +15,15 @@ The page is one route (`/`) with these sections:
 | 1 | Sticky header (tablet and desktop only; hidden on phones) | `components/layout/Header.tsx` |
 | 2 | Split hero: headline and CTA on the left, the product box image (gently floating, with floating fact chips) on the right | `components/sections/HeroSection.tsx`, `BundleBox.tsx` |
 | 3 | Key numbers strip | `StatsSection.tsx` |
-| 4 | What's inside (5 category cards) | `BundleOverviewSection.tsx` |
-| 5 | Visual showcase (image per category, LUT before/after slider) | `AssetShowcaseSection.tsx` |
-| 6 | "Stop searching" comparison and a mid-page CTA | `BenefitsSection.tsx` |
-| 7 | Software compatibility, with disclaimer | `CompatibilitySection.tsx` |
-| 8 | Who it's for | `AudienceSection.tsx` |
-| 9 | 24-hour course bonus | `BonusSection.tsx` |
-| 10 | Access & pricing (offer card) | `OfferSection.tsx` |
-| 11 | FAQ accordion | `FAQSection.tsx`, `FAQAccordion.tsx` |
-| 12 | Final CTA | `FinalCTASection.tsx` |
-| 13 | Footer with policy links | `components/layout/Footer.tsx` |
+| 4 | What's inside: category jump links, then an image and details per category (LUT before/after slider) | `AssetShowcaseSection.tsx` |
+| 5 | "Stop searching" comparison and a mid-page CTA | `BenefitsSection.tsx` |
+| 6 | Software compatibility, with disclaimer | `CompatibilitySection.tsx` |
+| 7 | Who it's for | `AudienceSection.tsx` |
+| 8 | 24-hour course bonus | `BonusSection.tsx` |
+| 9 | Access & pricing (offer card) | `OfferSection.tsx` |
+| 10 | FAQ accordion | `FAQSection.tsx`, `FAQAccordion.tsx` |
+| 11 | Final CTA | `FinalCTASection.tsx` |
+| 12 | Footer with policy links | `components/layout/Footer.tsx` |
 
 Also included: a mobile sticky price bar (hides over pricing, FAQ, final CTA and footer), a "purchase link available soon" notice, Privacy / Terms / Refund pages, a support email, a 404 page, an auto-generated social image, a sitemap and `robots.txt`.
 
@@ -56,7 +55,7 @@ components/
   layout/               Header, Footer, Logo, PolicyPlaceholder
   sections/             One file per page section
   ui/                   CheckoutButton, CheckoutNotice, StickyMobileCTA, FAQItem,
-                        AssetCard, AssetImage, BeforeAfter, SectionHeading, Button
+                        AssetImage, BeforeAfter, SectionHeading, Button
 config/
   product.ts            ★ Product facts: price, copy, categories, software, FAQ, images
   site.ts               ★ Brand, navigation, policy links, support email, social, SEO text
@@ -139,7 +138,7 @@ To add a real image:
 
 Use WebP or AVIF at about 1600×1000 px. `next/image` serves resized versions automatically. Only use images you own or are licensed to use.
 
-Hero image: `product.heroImage` (transparent WebP). Set its `src` to `null` to fall back to the code-drawn box in `components/sections/BundleBox.tsx`. These visuals are drawn in code and need no image files: the category card artwork (`components/ui/AssetArt.tsx`) and the 24-hour bonus dial (`components/sections/BonusSection.tsx`).
+Hero image: `product.heroImage` (transparent WebP). Set its `src` to `null` to fall back to the code-drawn box in `components/sections/BundleBox.tsx`. The small tile artwork in that fallback box (`components/ui/AssetArt.tsx`) and the 24-hour bonus dial (`components/sections/BonusSection.tsx`) are drawn in code and need no image files.
 
 Social image: `app/opengraph-image.tsx` builds it from config. To use your own, delete that file and `app/twitter-image.tsx`, then add `app/opengraph-image.png` (1200×630). Favicon: replace `app/icon.svg`.
 
