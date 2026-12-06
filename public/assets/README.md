@@ -1,7 +1,7 @@
 # Product images
 
 Put real preview images here, then set each image's `src` in `config/product.ts`
-(for example `src: "/assets/transitions/preview.webp"`). Until `src` is set, the site
+(for example `src: "/assets/showcase/transitions.webp"`). Until `src` is set, the site
 shows a labelled placeholder in that spot.
 
 | Slot (config/product.ts) | Ratio | What to add |

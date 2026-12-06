@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Files, GraduationCap, Infinity as InfinityIcon } from "lucide-react";
 import { product } from "@/config/product";
 import { AssetArt as TileArt, type ArtKind as Art } from "@/components/ui/AssetArt";
@@ -24,6 +25,7 @@ const D = 64;
 function Chip({ icon: Icon, title, sub, className, delay }: { icon: typeof Files; title: string; sub: string; className: string; delay: string }) {
   return (
     <div
+      aria-hidden
       style={{ animationDelay: delay }}
       className={`animate-float-chip absolute z-10 flex items-center gap-2 rounded-xl border border-line bg-white/90 py-1.5 pl-1.5 pr-3 shadow-[0_12px_30px_-12px_rgb(0_0_0/0.35)] backdrop-blur sm:gap-3 sm:rounded-2xl sm:py-2.5 sm:pl-2.5 sm:pr-4 ${className}`}
     >
@@ -39,13 +41,27 @@ function Chip({ icon: Icon, title, sub, className, delay }: { icon: typeof Files
 }
 
 export function BundleBox() {
+  const hero = product.heroImage;
   return (
-    <div aria-hidden className="relative mx-auto h-[350px] w-full max-w-[520px] min-[400px]:h-[390px] sm:h-[480px] lg:h-[540px]">
+    <div aria-hidden={hero.src ? undefined : true} className="relative mx-auto h-[350px] w-full max-w-[520px] min-[400px]:h-[390px] sm:h-[480px] lg:h-[540px]">
       {/* soft floor light + shadow */}
       <div className="absolute inset-x-[8%] bottom-[6%] h-[30%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(0_113_227/0.16),transparent)] blur-2xl" />
       <div className="animate-float-shadow absolute bottom-[11%] left-1/2 h-8 w-[52%] -translate-x-[46%] rounded-[50%] bg-black/35 blur-xl" />
 
-      {/* the box */}
+      {hero.src ? (
+        /* the real product mockup */
+        <div className="animate-float absolute inset-x-0 bottom-[9%] top-[1%] flex justify-center">
+          <Image
+            src={hero.src}
+            alt={hero.alt}
+            width={hero.width}
+            height={hero.height}
+            priority
+            sizes="(min-width: 1024px) 340px, (min-width: 640px) 300px, 230px"
+            className="h-full w-auto max-w-full object-contain drop-shadow-[0_30px_40px_rgb(0_0_0/0.28)]"
+          />
+        </div>
+      ) : (
       <div className="animate-float absolute left-1/2 top-1/2 [perspective:1400px]" style={{ width: W, height: H, marginLeft: -W / 2, marginTop: -H / 2 - 8 }}>
         <div className="scale-[0.74] min-[400px]:scale-[0.82] sm:scale-95 lg:scale-105">
           <div
@@ -102,6 +118,7 @@ export function BundleBox() {
           </div>
         </div>
       </div>
+      )}
 
       {/* floating facts */}
       <Chip icon={Files} title={product.stats.files.value} delay="-1s" sub="Ready-to-use files" className="right-0 top-[3%] sm:left-0 sm:right-auto sm:top-[12%]" />

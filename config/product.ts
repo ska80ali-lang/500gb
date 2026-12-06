@@ -136,8 +136,8 @@ export const product = {
         body: "Camera, zoom, smooth, spin and glitch-style transitions for reels, YouTube videos and ads — so a change of shot can feel intentional.",
         points: ["Camera transitions", "Seamless zoom transitions", "Smooth cuts", "Zoom, spin & glitch effects"],
         image: {
-          src: null,
-          alt: "Preview of cinematic transition assets from the bundle.",
+          src: "/assets/showcase/transitions.webp",
+          alt: "Cinematic transition previews: zoom, pan, glitch, spin, whip and flash.",
           width: 1600,
           height: 1000,
           replaceWith: "A still frame or contact sheet from the bundle’s transition packs (16:10).",
@@ -157,8 +157,8 @@ export const product = {
         body: "Color presets apply a prepared grade to your footage as a starting point. Pick a cinematic, moody or vibrant look, then fine-tune it to suit your shot.",
         points: ["Cinematic color grading", "Moody looks", "Vibrant looks", "Ready-to-use color presets"],
         image: {
-          src: null,
-          alt: "Example frame after applying a color preset from the bundle.",
+          src: "/assets/showcase/lut-after.webp",
+          alt: "Mountain landscape frame after color grading, with a warm sunset sky and rich greens.",
           width: 1600,
           height: 1000,
           replaceWith: "The same real frame after applying one of the bundle’s LUTs (16:10, must match the ‘before’ image).",
@@ -179,8 +179,8 @@ export const product = {
         body: "Whooshes, hits, risers and impacts help transitions, titles and storytelling beats feel complete. Drop them on your timeline where the moment needs weight.",
         points: ["Whooshes", "Hits", "Risers", "Impacts"],
         image: {
-          src: null,
-          alt: "Editing timeline using sound effects from the bundle.",
+          src: "/assets/showcase/sound-effects.webp",
+          alt: "Editing timeline with sound-effect waveforms and categories such as whoosh, impact, rise and ambience.",
           width: 1600,
           height: 1000,
           replaceWith: "A screenshot of your own timeline using the bundle’s sound effects (16:10).",
@@ -200,8 +200,8 @@ export const product = {
         body: "Fire, smoke, light leaks, particles and cinematic overlays sit on top of your footage to add texture, warmth and depth to suitable shots.",
         points: ["Fire", "Smoke", "Light leaks", "Particles", "Cinematic overlays"],
         image: {
-          src: null,
-          alt: "Preview of fire, smoke and light-leak overlays from the bundle.",
+          src: "/assets/showcase/vfx-overlays.webp",
+          alt: "Fire, smoke and particle overlays on a cinematic shot, with light-leak, energy and rain effect previews.",
           width: 1600,
           height: 1000,
           replaceWith: "A still of fire, smoke or light-leak overlays from the bundle (16:10).",
@@ -234,13 +234,22 @@ export const product = {
 
   /** The ‘before’ half of the LUT comparison. Must match the ‘after’ image in size. */
   lutBeforeImage: {
-    src: null,
-    alt: "The same example frame before color grading.",
+    src: "/assets/showcase/lut-before.webp",
+    alt: "The same mountain landscape frame before color grading, flat and grey.",
     width: 1600,
     height: 1000,
     replaceWith: "A real ungraded (flat/log) frame — the same frame used for the ‘after’ image (16:10).",
   } satisfies ImageSlot,
 
+
+  /** Hero product mockup (transparent background). Set `src` to null to show the code-drawn box instead. */
+  heroImage: {
+    src: "/assets/hero/bundle-box.webp",
+    alt: "The 500GB+ Creator Editor Bundle product box, showing transitions, LUTs and presets, sound effects, VFX and overlays, and plugins and tools.",
+    width: 925,
+    height: 1386,
+    replaceWith: "Transparent PNG of the bundle box or cover (about 1200×1500).",
+  } satisfies ImageSlot,
 
   /** "Stop searching" comparison. Keep claims modest and supported. */
   comparison: {

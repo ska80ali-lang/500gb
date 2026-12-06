@@ -13,7 +13,7 @@ The page is one route (`/`) with these sections:
 | # | Section | File |
 |---|---|---|
 | 1 | Sticky header (tablet and desktop only; hidden on phones) | `components/layout/Header.tsx` |
-| 2 | Split hero: headline and CTA on the left, a code-drawn 3D bundle box (gently floating, with floating fact chips) on the right | `components/sections/HeroSection.tsx`, `BundleBox.tsx` |
+| 2 | Split hero: headline and CTA on the left, the product box image (gently floating, with floating fact chips) on the right | `components/sections/HeroSection.tsx`, `BundleBox.tsx` |
 | 3 | Key numbers strip | `StatsSection.tsx` |
 | 4 | What's inside (5 category cards) | `BundleOverviewSection.tsx` |
 | 5 | Visual showcase (image per category, LUT before/after slider) | `AssetShowcaseSection.tsx` |
@@ -122,7 +122,7 @@ Navigation, SEO title and description, policy links, the support email (`contact
 
 ## 9. Add product images
 
-The preview spots currently show **labelled placeholders** (striped boxes that say what image belongs there). No demo images are used.
+Real images are in `public/assets/hero/` and `public/assets/showcase/` (compressed WebP, 70–215 KB each; `next/image` then serves resized AVIF/WebP, about 20–55 KB per image on phones). Any slot whose `src` is `null` shows a **labelled placeholder** instead. The plugins slot is still a placeholder.
 
 To add a real image:
 1. Put the file in `public/assets/` (for example `public/assets/transitions/preview.webp`).
@@ -139,7 +139,7 @@ To add a real image:
 
 Use WebP or AVIF at about 1600×1000 px. `next/image` serves resized versions automatically. Only use images you own or are licensed to use.
 
-These visuals are drawn in code and need no image files: the hero bundle box (`components/sections/BundleBox.tsx`), the category card artwork (`components/ui/AssetArt.tsx`) and the 24-hour bonus dial (`components/sections/BonusSection.tsx`).
+Hero image: `product.heroImage` (transparent WebP). Set its `src` to `null` to fall back to the code-drawn box in `components/sections/BundleBox.tsx`. These visuals are drawn in code and need no image files: the category card artwork (`components/ui/AssetArt.tsx`) and the 24-hour bonus dial (`components/sections/BonusSection.tsx`).
 
 Social image: `app/opengraph-image.tsx` builds it from config. To use your own, delete that file and `app/twitter-image.tsx`, then add `app/opengraph-image.png` (1200×630). Favicon: replace `app/icon.svg`.
 
@@ -183,7 +183,8 @@ The page uses only the supplied product information. These items are still unkno
 
 - [ ] **Checkout URL:** add `NEXT_PUBLIC_CHECKOUT_URL` when ready.
 - [x] **Public domain:** `https://editorbundle.vercel.app` (set `NEXT_PUBLIC_SITE_URL` only if you move to a custom domain).
-- [ ] **Real preview images** for the five showcase slots and the LUT before/after pair (section 9).
+- [x] **Real preview images:** hero, transitions, LUT before/after, sound effects, VFX (section 9).
+- [ ] **Plugins & tools image:** held back. The supplied image names specific paid third-party plugins; add it only if those exact tools are legitimately included and licensed for redistribution.
 - [x] **Policy pages:** written in `config/legal.ts`. Review them, especially the 7-day reporting window and the usage terms (whether individual assets carry their own licences).
 - [x] **Support email:** ska80ali@gmail.com (`config/site.ts` → `contact.email`).
 - [ ] **Course bonus — included or add-on?** The original checkout shows the course as a "bumper offer" checkbox. The page currently presents it as an advertised bonus. Confirm whether it is included at ₹39 or a separate add-on, and adjust `bonus` text in `config/product.ts` if needed.
