@@ -1,55 +1,60 @@
-import { GraduationCap, Infinity as InfinityIcon, Zap } from "lucide-react";
+import { Check } from "lucide-react";
 import { formatPrice, product } from "@/config/product";
 import { CheckoutButton } from "@/components/ui/CheckoutButton";
 import { buttonClasses } from "@/components/ui/Button";
 import { BundleBox } from "./BundleBox";
 
 export function HeroSection() {
-  const assurances = [
-    { icon: Zap, label: "Instant access" },
-    { icon: InfinityIcon, label: "Lifetime access" },
-    { icon: GraduationCap, label: `${product.bonus.hours}-hour course bonus` },
-  ];
+  const assurances = ["Instant access", "Lifetime access", `${product.bonus.hours}-hour course bonus`];
 
   return (
-    <section
-      id="top"
-      aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#ffffff_55%,#f5f5f7_100%)]"
-    >
-      <div className="container-page grid grid-cols-1 items-center gap-6 pb-14 pt-10 sm:pt-14 md:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-24 lg:pt-20">
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden bg-white">
+      {/* colour light behind the product */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0">
+        <div className="absolute -right-24 top-24 size-[30rem] rounded-full bg-[#0071e3]/20 blur-[100px] lg:right-[8%]" />
+        <div className="absolute bottom-0 right-[22%] size-[22rem] rounded-full bg-[#bf5af2]/15 blur-[100px]" />
+        <div className="absolute -left-32 -top-32 size-[24rem] rounded-full bg-[#5e5ce6]/10 blur-[100px]" />
+      </div>
+
+      <div className="container-page relative grid grid-cols-1 items-center gap-4 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-16 lg:pt-14">
         <div className="text-center lg:text-left">
           <h1 id="hero-title">
-            <span className="inline-flex items-center gap-2 rounded-full bg-ink-2 px-3.5 py-1.5 text-[13px] font-medium text-fg">
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-[13px] font-semibold text-fg shadow-sm backdrop-blur">
               <span className="size-1.5 rounded-full bg-accent" aria-hidden />
               {product.name}
             </span>
-            <span className="text-gradient mt-6 block text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.045em] min-[400px]:text-5xl sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]">
-              Everything your edits need.{" "}
-              <span className="whitespace-nowrap text-accent [-webkit-text-fill-color:currentColor]">In one bundle.</span>
+            <span className="mt-5 block text-[2.6rem] leading-[1.02] font-bold tracking-[-0.045em] text-fg min-[400px]:text-5xl sm:text-6xl lg:text-[4.25rem] xl:text-[4.6rem]">
+              Everything your edits need. <span className="text-brand whitespace-nowrap">In one bundle.</span>
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl lg:mx-0">
+          <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-muted md:text-xl lg:mx-0">
             Transitions, LUTs, sound effects, VFX overlays and editing tools —{" "}
-            <span className="font-medium text-fg">{product.stats.size.value}</span> and{" "}
-            <span className="font-medium text-fg">{product.stats.files.value} ready-to-use files</span> for reels, YouTube and
-            client work.
+            <strong className="font-semibold text-fg">{product.stats.size.value}</strong> and{" "}
+            <strong className="font-semibold text-fg">{product.stats.files.value} ready-to-use files</strong> for reels, YouTube
+            and client work.
           </p>
 
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <CheckoutButton location="hero" size="lg" className="w-full sm:w-auto">
-              {product.cta.primary} · {formatPrice()}
+          <div className="mt-6 flex items-center justify-center gap-3 lg:justify-start">
+            <span className="text-5xl font-bold tracking-[-0.04em] text-fg">{formatPrice()}</span>
+            <span className="rounded-full bg-accent-soft px-3 py-1 text-[13px] font-semibold text-accent">{product.priceLabel}</span>
+          </div>
+
+          <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <CheckoutButton location="hero" size="lg" className="w-full sm:w-auto sm:px-9">
+              {product.cta.primary}
             </CheckoutButton>
             <a href="#inside" className={buttonClasses({ variant: "secondary", size: "lg", className: "w-full sm:w-auto" })}>
               {product.cta.secondary}
             </a>
           </div>
 
-          <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted lg:justify-start">
-            {assurances.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2">
-                <Icon aria-hidden className="size-4 text-accent" />
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-fg/80 lg:justify-start">
+            {assurances.map((label) => (
+              <li key={label} className="flex items-center gap-1.5">
+                <span className="grid size-[18px] place-items-center rounded-full bg-[#34c759] text-white">
+                  <Check aria-hidden className="size-3" strokeWidth={3} />
+                </span>
                 {label}
               </li>
             ))}

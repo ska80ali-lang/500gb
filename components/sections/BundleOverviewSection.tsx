@@ -9,10 +9,14 @@ export function BundleOverviewSection() {
         <SectionHeading
           id="inside-title"
           eyebrow="What’s inside"
-          title="Five categories. One library."
-          intro="The bundle brings the resources editors reach for most into a single collection — from the first cut to the final sound hit."
+          title={
+            <>
+              Five categories. <span className="text-brand">One library.</span>
+            </>
+          }
+          intro="The resources editors reach for most — from the first cut to the final sound hit — collected in one bundle."
         />
-        <ul className="mt-14 grid gap-4 md:mt-16 md:grid-cols-6">
+        <ul className="mt-10 grid grid-cols-1 gap-4 md:mt-14 md:grid-cols-6">
           {product.categories.map((c, i) => (
             <li key={c.id} className={`reveal ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
               <AssetCard category={c} large={i < 2} />

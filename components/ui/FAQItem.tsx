@@ -18,7 +18,7 @@ export function FAQItem({ id, question, answer, open, onToggle }: Props) {
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-medium text-fg transition-colors hover:text-accent md:py-6 md:text-lg"
+          className="flex w-full items-center justify-between gap-6 py-4 text-left text-[17px] font-semibold text-fg transition-colors hover:text-accent md:py-5 md:text-lg"
         >
           {question}
           <span
@@ -37,7 +37,7 @@ export function FAQItem({ id, question, answer, open, onToggle }: Props) {
         inert={!open}
       >
         <div className="overflow-hidden">
-          <div className="space-y-3 pb-6 pr-12 text-[15px] leading-relaxed text-muted md:text-base">
+          <div className="space-y-3 pb-5 pr-12 text-[15px] leading-relaxed text-muted md:text-base">
             {answer.map((p) => (
               <p key={p}>{p}</p>
             ))}

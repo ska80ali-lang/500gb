@@ -2,7 +2,14 @@ import { BriefcaseBusiness, Building, Smartphone, Sprout, Tv, UserRound } from "
 import { product } from "@/config/product";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const icons = [BriefcaseBusiness, Smartphone, Tv, UserRound, Sprout, Building];
+const items = [
+  { icon: BriefcaseBusiness, color: "#0071e3" },
+  { icon: Smartphone, color: "#d93a1f" },
+  { icon: Tv, color: "#c2620a" },
+  { icon: UserRound, color: "#5e5ce6" },
+  { icon: Sprout, color: "#248a3d" },
+  { icon: Building, color: "#0e7c72" },
+];
 
 export function AudienceSection() {
   return (
@@ -11,17 +18,28 @@ export function AudienceSection() {
         <SectionHeading
           id="audience-title"
           eyebrow="Who it’s for"
-          title="Made for people who edit."
-          intro="Whether you cut reels on your phone or deliver client projects, the bundle gives you more resources to work with. It complements your editing skills — it doesn’t replace them."
+          title={
+            <>
+              Made for <span className="text-brand">people who edit.</span>
+            </>
+          }
+          intro="Whether you cut reels on your phone or deliver client projects, you get more resources to work with. It complements your editing skills — it doesn’t replace them."
         />
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3 md:mt-16">
+        <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
           {product.audience.map((a, i) => {
-            const Icon = icons[i % icons.length];
+            const { icon: Icon, color } = items[i % items.length];
             return (
-              <li key={a.title} className="bg-white p-6 transition-colors hover:bg-ink-2 md:p-8">
-                <Icon aria-hidden className="size-6 text-accent" />
-                <h3 className="mt-5 text-lg font-semibold text-fg md:text-xl">{a.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{a.body}</p>
+              <li key={a.title} className="reveal flex gap-4 rounded-3xl bg-ink-2 p-5 md:p-6">
+                <span
+                  className="grid size-12 shrink-0 place-items-center rounded-2xl"
+                  style={{ color, background: `color-mix(in srgb, ${color} 12%, white)` }}
+                >
+                  <Icon aria-hidden className="size-6" />
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold tracking-[-0.01em] text-fg">{a.title}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-muted">{a.body}</p>
+                </div>
               </li>
             );
           })}

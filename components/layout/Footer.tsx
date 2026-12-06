@@ -8,8 +8,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-ink-2 pb-[env(safe-area-inset-bottom)]">
-      <div className="container-page grid grid-cols-1 gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
-        <div className="max-w-sm">
+      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
+        <div className="col-span-2 max-w-sm md:col-span-1">
           <Logo />
           <p className="mt-4 text-[15px] leading-relaxed text-muted">{product.description}</p>
           {site.social.length > 0 && (

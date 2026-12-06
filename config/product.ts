@@ -11,12 +11,15 @@
 export type CategoryId = "transitions" | "luts" | "sfx" | "vfx" | "plugins";
 
 export type ImageSlot = {
-  /** Path inside /public. Replace the file at this path to change the image. */
-  src: string;
+  /**
+   * Path inside /public, e.g. "/assets/transitions/preview.webp".
+   * Leave as null until the real image is added: a labelled placeholder is shown instead.
+   */
+  src: string | null;
   alt: string;
   width: number;
   height: number;
-  /** What a real replacement image should show (shown in development only). */
+  /** What the real image should show. Displayed on the placeholder until `src` is set. */
   replaceWith: string;
 };
 
@@ -59,6 +62,9 @@ export const product = {
   /** Open checkout in a new tab. Same tab is usually smoother for buyers. */
   checkoutOpensInNewTab: false,
 
+  /** Label shown next to the price, taken from the supplied product page. */
+  priceLabel: "Launch price",
+
   stats: {
     size: { value: "500GB+", label: "Premium editing assets" },
     files: { value: "1,00,000+", label: "Ready-to-use files" },
@@ -70,7 +76,7 @@ export const product = {
     hours: 24,
     title: "Video Editing Courses",
     summary:
-      "An advertised 24-hour video editing course bonus is included with the bundle. Detailed course contents can be confirmed from the product delivery information.",
+      "A 24-hour video editing course bonus is advertised with this bundle. Detailed course contents can be confirmed from the product delivery information.",
   },
 
   access: [
@@ -122,8 +128,8 @@ export const product = {
         body: "Camera, zoom, smooth, spin and glitch-style transitions for reels, YouTube videos and ads — so a change of shot can feel intentional.",
         points: ["Camera transitions", "Seamless zoom transitions", "Smooth cuts", "Zoom, spin & glitch effects"],
         image: {
-          src: "/assets/transitions/cinematic-transitions.webp",
-          alt: "Illustration of a cinematic zoom transition: frames rushing toward a bright centre point.",
+          src: null,
+          alt: "Preview of cinematic transition assets from the bundle.",
           width: 1600,
           height: 1000,
           replaceWith: "A still frame or contact sheet from the bundle’s transition packs (16:10).",
@@ -143,13 +149,13 @@ export const product = {
         body: "Color presets apply a prepared grade to your footage as a starting point. Pick a cinematic, moody or vibrant look, then fine-tune it to suit your shot.",
         points: ["Cinematic color grading", "Moody looks", "Vibrant looks", "Ready-to-use color presets"],
         image: {
-          src: "/assets/luts/color-grading-after.webp",
-          alt: "Illustrative landscape with a cinematic teal-and-amber color grade applied.",
+          src: null,
+          alt: "Example frame after applying a color preset from the bundle.",
           width: 1600,
           height: 1000,
           replaceWith: "The same real frame after applying one of the bundle’s LUTs (16:10, must match the ‘before’ image).",
         },
-        note: "Illustrative preview. Results vary with your footage, exposure and software.",
+        note: "Results vary with your footage, exposure and software.",
       },
     },
     {
@@ -165,8 +171,8 @@ export const product = {
         body: "Whooshes, hits, risers and impacts help transitions, titles and storytelling beats feel complete. Drop them on your timeline where the moment needs weight.",
         points: ["Whooshes", "Hits", "Risers", "Impacts"],
         image: {
-          src: "/assets/sound-effects/audio-timeline.webp",
-          alt: "Illustration of an editing timeline with sound-effect clips and waveforms on several audio tracks.",
+          src: null,
+          alt: "Editing timeline using sound effects from the bundle.",
           width: 1600,
           height: 1000,
           replaceWith: "A screenshot of your own timeline using the bundle’s sound effects (16:10).",
@@ -186,8 +192,8 @@ export const product = {
         body: "Fire, smoke, light leaks, particles and cinematic overlays sit on top of your footage to add texture, warmth and depth to suitable shots.",
         points: ["Fire", "Smoke", "Light leaks", "Particles", "Cinematic overlays"],
         image: {
-          src: "/assets/vfx/fire-smoke-overlays.webp",
-          alt: "Illustration of VFX overlays: warm fire glow, drifting smoke, a light leak and floating particles on black.",
+          src: null,
+          alt: "Preview of fire, smoke and light-leak overlays from the bundle.",
           width: 1600,
           height: 1000,
           replaceWith: "A still of fire, smoke or light-leak overlays from the bundle (16:10).",
@@ -207,56 +213,45 @@ export const product = {
         body: "Beyond the core asset packs, the bundle includes plugins, advanced tools and additional creative resources for editing workflows. Requirements vary by tool and software.",
         points: ["Editing workflow resources", "Creative tools", "Advanced tools, where included"],
         image: {
-          src: "/assets/plugins/creative-tools.webp",
-          alt: "Illustration of a generic editing tool panel with sliders, presets and a preview area.",
+          src: null,
+          alt: "Preview of a plugin or tool included in the bundle.",
           width: 1600,
           height: 1000,
           replaceWith: "A screenshot of a plugin or tool that is actually included in the bundle (16:10).",
         },
-        note: "Illustrative preview. Specific tools and their requirements are listed in the delivered files.",
+        note: "Specific tools and their requirements are listed in the delivered files.",
       },
     },
   ] satisfies AssetCategory[],
 
   /** The ‘before’ half of the LUT comparison. Must match the ‘after’ image in size. */
   lutBeforeImage: {
-    src: "/assets/luts/color-grading-before.webp",
-    alt: "The same illustrative landscape before color grading, with flat, desaturated colors.",
+    src: null,
+    alt: "The same example frame before color grading.",
     width: 1600,
     height: 1000,
     replaceWith: "A real ungraded (flat/log) frame — the same frame used for the ‘after’ image (16:10).",
   } satisfies ImageSlot,
 
-  bonusImage: {
-    src: "/assets/general/course-bonus.webp",
-    alt: "Graphic of stacked lesson cards around a 24-hour clock ring, representing the course bonus.",
-    width: 1200,
-    height: 1200,
-    replaceWith: "A static graphic for the 24-hour course bonus — not a video thumbnail (1:1).",
-  } satisfies ImageSlot,
 
-  benefits: [
-    {
-      title: "Spend less time searching",
-      body: "Different editing resources in one collection can reduce the need to hunt across many sources.",
-    },
-    {
-      title: "Explore more creative styles",
-      body: "Transitions, color looks, sound effects and overlays give you more options to experiment with.",
-    },
-    {
-      title: "Build a faster workflow",
-      body: "Ready-to-use resources may help reduce repetitive manual work, depending on the project and software.",
-    },
-    {
-      title: "Add polish to your edits",
-      body: "The included asset types can help you add finish and variety to suitable videos.",
-    },
-    {
-      title: "Keep resources together",
-      body: "Multiple categories of assets, brought together in a single product.",
-    },
-  ],
+  /** "Stop searching" comparison. Keep claims modest and supported. */
+  comparison: {
+    without: [
+      "Hunting across many sites for each asset",
+      "Reusing the same few effects in every edit",
+      "Rebuilding effects by hand, project after project",
+      "Files scattered across random downloads",
+      "Plain edits with little variety",
+    ],
+    with: [
+      "Five asset categories in one collection",
+      "More transitions, looks, sounds and overlays to try",
+      "Ready-to-use resources that can cut repetitive work",
+      "Everything kept together in one bundle",
+      "Assets that help add polish and variety",
+    ],
+  },
+
 
   audience: [
     {

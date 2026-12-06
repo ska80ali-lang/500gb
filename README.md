@@ -17,7 +17,7 @@ The page is one route (`/`) with these sections:
 | 3 | Key numbers strip | `StatsSection.tsx` |
 | 4 | What's inside (5 category cards) | `BundleOverviewSection.tsx` |
 | 5 | Visual showcase (image per category, LUT before/after slider) | `AssetShowcaseSection.tsx` |
-| 6 | Benefits | `BenefitsSection.tsx` |
+| 6 | "Stop searching" comparison and a mid-page CTA | `BenefitsSection.tsx` |
 | 7 | Software compatibility, with disclaimer | `CompatibilitySection.tsx` |
 | 8 | Who it's for | `AudienceSection.tsx` |
 | 9 | 24-hour course bonus | `BonusSection.tsx` |
@@ -35,7 +35,6 @@ Also included: a mobile sticky price bar (hides over pricing, FAQ, final CTA and
 - Lucide React icons
 - Geist font (self-hosted through the `geist` package, so no external font requests)
 - `next/image` for optimised images
-- `sharp` (dev only) to generate the placeholder illustrations
 
 Server components are the default. Only the interactive parts are client components: CTA button, notice, FAQ, sticky bar and before/after slider.
 
@@ -64,9 +63,7 @@ config/
 lib/
   checkout.ts           Reads and validates the checkout URL
   analytics.ts          Click-tracking hook (no-op until analytics is added)
-public/assets/          Images (see section 9)
-scripts/
-  generate-placeholders.mjs   Regenerates the placeholder illustrations
+public/assets/          Product images (see section 9)
 ```
 
 ## 4. Install
@@ -83,7 +80,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. In development, every placeholder image shows a small badge with its file path and what should replace it. The badge does **not** appear in production.
+Open http://localhost:3000. Image spots without a file show a labelled placeholder until you add the image (see section 9).
 
 ## 6. Production build
 
@@ -112,33 +109,34 @@ All product copy is in `config/product.ts`:
 - `stats` (500GB+, 1,00,000+, 6 platforms, 24 hrs)
 - `categories`: name, description, examples, showcase heading, body, points and image for each
 - `software` and `compatibilityDisclaimer`
-- `benefits`, `audience`, `access`, `bonus`
+- `comparison` (without/with lists), `audience`, `access`, `bonus`, `priceLabel`
 - `cta`: button labels and the "available soon" message
 - `faqs`: questions and answers
 
 Navigation, SEO title and description, policy links, contact details and social links are in `config/site.ts`. Section headings that are not product facts are written directly in each section file.
 
-## 9. Replace images
+## 9. Add product images
 
-The current images are **original abstract illustrations**, not product screenshots. They are captioned "Illustrative preview" on the page. Replace each one with a real preview from the bundle, keeping the same path and aspect ratio (or change `src`, `width` and `height` in `config/product.ts`). Also update the `alt` text.
+The preview spots currently show **labelled placeholders** (striped boxes that say what image belongs there). No demo images are used.
 
-| File | Ratio | Replace with |
+To add a real image:
+1. Put the file in `public/assets/` (for example `public/assets/transitions/preview.webp`).
+2. In `config/product.ts`, set that slot's `src` (for example `src: "/assets/transitions/preview.webp"`) and update its `alt` text.
+
+| Slot in `config/product.ts` | Ratio | What to add |
 |---|---|---|
-| `public/assets/transitions/cinematic-transitions.webp` | 16:10 | A still frame or contact sheet from the transition packs |
-| `public/assets/luts/color-grading-before.webp` | 16:10 | A real ungraded (flat/log) frame |
-| `public/assets/luts/color-grading-after.webp` | 16:10 | **The same frame** after one of the bundle's LUTs (must match "before") |
-| `public/assets/sound-effects/audio-timeline.webp` | 16:10 | Your own timeline screenshot using the sound effects |
-| `public/assets/vfx/fire-smoke-overlays.webp` | 16:10 | A still of fire, smoke or light-leak overlays from the bundle |
-| `public/assets/plugins/creative-tools.webp` | 16:10 | A screenshot of a plugin or tool that is actually included |
-| `public/assets/general/course-bonus.webp` | 1:1 | A static graphic for the course bonus (not a video thumbnail) |
+| `categories` → transitions → `showcase.image` | 16:10 | Still frame or contact sheet from the transition packs |
+| `lutBeforeImage` | 16:10 | An ungraded (flat) frame |
+| `categories` → luts → `showcase.image` | 16:10 | **The same frame** after one of the bundle's LUTs. With both set, a before/after slider appears |
+| `categories` → sfx → `showcase.image` | 16:10 | Timeline screenshot using the sound effects |
+| `categories` → vfx → `showcase.image` | 16:10 | Fire, smoke or light-leak overlay still |
+| `categories` → plugins → `showcase.image` | 16:10 | Screenshot of a plugin or tool that is actually included |
 
-Tips:
-- Use WebP or AVIF, about 1600 px wide (16:10) or 1200 px square. `next/image` serves resized versions automatically.
-- Only use images you own or are licensed to use. Don't use software logos or interface screenshots from unknown sources.
-- `npm run images` regenerates the placeholders and **overwrites** these files, so don't run it after adding real images.
-- The hero bundle box is drawn in code (`components/sections/BundleBox.tsx`) and needs no image.
-- Social image: `app/opengraph-image.tsx` builds it from config. To use your own, delete that file and `app/twitter-image.tsx`, then add `app/opengraph-image.png` (1200×630).
-- Favicon: replace `app/icon.svg`, or add `app/icon.png`.
+Use WebP or AVIF at about 1600×1000 px. `next/image` serves resized versions automatically. Only use images you own or are licensed to use.
+
+These visuals are drawn in code and need no image files: the hero bundle box (`components/sections/BundleBox.tsx`), the category card artwork (`components/ui/AssetArt.tsx`) and the 24-hour bonus dial (`components/sections/BonusSection.tsx`).
+
+Social image: `app/opengraph-image.tsx` builds it from config. To use your own, delete that file and `app/twitter-image.tsx`, then add `app/opengraph-image.png` (1200×630). Favicon: replace `app/icon.svg`.
 
 ## 10. Add the SuperProfile checkout URL
 
@@ -180,9 +178,10 @@ The page uses only the supplied product information. These items are still unkno
 
 - [ ] **Checkout URL:** add `NEXT_PUBLIC_CHECKOUT_URL` when ready.
 - [x] **Public domain:** `https://editorbundle.vercel.app` (set `NEXT_PUBLIC_SITE_URL` only if you move to a custom domain).
-- [ ] **Real preview images** for each category and the course bonus (section 9).
+- [ ] **Real preview images** for the five showcase slots and the LUT before/after pair (section 9).
 - [ ] **Policy pages:** `/privacy-policy`, `/terms` and `/refund-policy` are clearly marked placeholders (and set to `noindex`). Replace them with your real policies.
 - [ ] **Support contact:** add an email or URL in `config/site.ts` → `contact` to show a Contact link. Until then, buyers are told to use the support details provided with their purchase.
+- [ ] **Course bonus — included or add-on?** The original checkout shows the course as a "bumper offer" checkbox. The page currently presents it as an advertised bonus. Confirm whether it is included at ₹39 or a separate add-on, and adjust `bonus` text in `config/product.ts` if needed.
 - [ ] **Course bonus details:** names, modules, language, platform and access period are not stated anywhere.
 - [ ] **Delivery method:** how access is delivered (email, link, drive, etc.) is not stated.
 - [ ] **Plugins & tools:** specific names, versions and requirements are not stated.

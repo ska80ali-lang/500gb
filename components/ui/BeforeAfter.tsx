@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useId, useState } from "react";
 import type { ImageSlot } from "@/config/product";
+import { ImagePlaceholder } from "./AssetImage";
 
 /**
  * Static before/after comparison of two still images, controlled by a native
@@ -11,7 +12,15 @@ import type { ImageSlot } from "@/config/product";
 export function BeforeAfter({ before, after, sizes }: { before: ImageSlot; after: ImageSlot; sizes: string }) {
   const [pos, setPos] = useState(50);
   const id = useId();
-  const showHint = process.env.NODE_ENV === "development";
+
+  if (!before.src || !after.src) {
+    return (
+      <div className="grid grid-cols-2 gap-px bg-line" style={{ aspectRatio: `${after.width} / ${after.height}` }}>
+        <ImagePlaceholder image={before} label="Before" className="h-full" />
+        <ImagePlaceholder image={after} label="After" className="h-full" />
+      </div>
+    );
+  }
 
   return (
     <div className="relative overflow-hidden rounded-[inherit]" style={{ aspectRatio: `${after.width} / ${after.height}` }}>
@@ -52,11 +61,6 @@ export function BeforeAfter({ before, after, sizes }: { before: ImageSlot; after
       {/* visible focus ring for the invisible range input */}
       <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] ring-accent ring-inset [input:focus-visible~&]:ring-2" />
 
-      {showHint && (
-        <span className="pointer-events-none absolute bottom-2 left-2 max-w-[90%] rounded-md bg-black/75 px-2 py-1 font-mono text-[11px] leading-tight text-accent-2">
-          Placeholders · public{before.src} + public{after.src}
-        </span>
-      )}
     </div>
   );
 }

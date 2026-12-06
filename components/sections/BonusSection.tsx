@@ -1,39 +1,43 @@
 import { GraduationCap } from "lucide-react";
 import { product } from "@/config/product";
-import { AssetImage } from "@/components/ui/AssetImage";
 
 export function BonusSection() {
+  const ticks = Array.from({ length: 24 }, (_, i) => i);
   return (
-    <section id="bonus" aria-labelledby="bonus-title" className="section pt-0 md:pt-0">
+    <section id="bonus" aria-labelledby="bonus-title" className="pb-16 md:pb-24">
       <div className="container-page">
-        <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#e8f2fd_0%,#f5f5f7_60%,#f5f5f7_100%)] p-6 sm:p-10 md:p-14">
-          <div aria-hidden className="absolute -left-24 -top-24 size-80 rounded-full bg-accent/10 blur-3xl" />
-          <div className="relative grid grid-cols-1 items-center gap-10 md:grid-cols-[1.2fr_1fr]">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#0071e3_0%,#5e5ce6_55%,#bf5af2_100%)] p-7 text-white shadow-[0_40px_80px_-40px_rgb(94_92_230/0.7)] sm:p-10 md:p-14">
+          <div aria-hidden className="absolute -right-20 -top-20 size-80 rounded-full bg-white/15 blur-3xl" />
+          <div className="relative grid grid-cols-1 items-center gap-10 md:grid-cols-[1.3fr_1fr]">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-white">
+              <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#5e5ce6]">
                 <GraduationCap aria-hidden className="size-3.5" /> Bonus
               </p>
-              <h2 id="bonus-title" className="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.03em] text-fg sm:text-5xl">
-                {product.bonus.hours} hours of{" "}
-                <span className="text-accent">video editing courses.</span>
+              <h2 id="bonus-title" className="mt-5 text-[2.1rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-5xl">
+                {product.bonus.hours} hours of video editing courses.
               </h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{product.bonus.summary}</p>
-              <dl className="mt-8 flex flex-wrap gap-3">
-                <div className="rounded-2xl bg-white px-5 py-3 shadow-[0_1px_2px_rgb(0_0_0/0.05)]">
-                  <dt className="text-xs text-muted">Advertised duration</dt>
-                  <dd className="text-xl font-semibold text-fg">{product.bonus.hours} hours</dd>
-                </div>
-                <div className="rounded-2xl bg-white px-5 py-3 shadow-[0_1px_2px_rgb(0_0_0/0.05)]">
-                  <dt className="text-xs text-muted">Included with</dt>
-                  <dd className="text-xl font-semibold text-fg">The bundle</dd>
-                </div>
-              </dl>
+              <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/85">{product.bonus.summary}</p>
             </div>
-            <AssetImage
-              image={product.bonusImage}
-              sizes="(min-width: 768px) 420px, 90vw"
-              className="mx-auto aspect-square w-full max-w-sm rounded-3xl shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)]"
-            />
+
+            {/* code-drawn 24-hour dial */}
+            <div aria-hidden className="relative mx-auto aspect-square w-full max-w-[17rem]">
+              <div className="absolute inset-0 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur-sm" />
+              {ticks.map((i) => (
+                <span
+                  key={i}
+                  className="absolute left-1/2 top-1/2 h-1/2 w-0 origin-top"
+                  style={{ transform: `rotate(${i * 15 + 180}deg)` }}
+                >
+                  <span className={`absolute bottom-[6%] left-1/2 -translate-x-1/2 rounded-full bg-white ${i % 6 === 0 ? "h-4 w-1" : "h-2 w-0.5 opacity-60"}`} />
+                </span>
+              ))}
+              <div className="absolute inset-0 grid place-items-center text-center">
+                <div>
+                  <p className="text-7xl font-bold leading-none tracking-[-0.05em]">{product.bonus.hours}</p>
+                  <p className="mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-white/80">Hours</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
