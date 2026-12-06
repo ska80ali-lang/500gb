@@ -1,0 +1,189 @@
+# The 500GB Creator Editor Bundle: Landing Page
+
+A premium, mobile-first landing page for **The 500GB Creator Editor Bundle**, a large collection of video-editing assets. The page explains the bundle and sends interested visitors to an **external SuperProfile checkout**.
+
+> **This project is only a landing page.** It has no checkout, payment, cart, order form, customer form, login or download system, and no video player. Every purchase button links to one configurable checkout URL.
+
+---
+
+## 1. Overview
+
+The page is one route (`/`) with these sections:
+
+| # | Section | File |
+|---|---|---|
+| 1 | Sticky header, mobile menu | `components/layout/Header.tsx`, `MobileMenu.tsx` |
+| 2 | Hero with a code-drawn "asset library" visual | `components/sections/HeroSection.tsx`, `HeroVisual.tsx` |
+| 3 | Key numbers strip | `StatsSection.tsx` |
+| 4 | What's inside (5 category cards) | `BundleOverviewSection.tsx` |
+| 5 | Visual showcase (image per category, LUT before/after slider) | `AssetShowcaseSection.tsx` |
+| 6 | Benefits | `BenefitsSection.tsx` |
+| 7 | Software compatibility, with disclaimer | `CompatibilitySection.tsx` |
+| 8 | Who it's for | `AudienceSection.tsx` |
+| 9 | 24-hour course bonus | `BonusSection.tsx` |
+| 10 | Access & pricing (offer card) | `OfferSection.tsx` |
+| 11 | FAQ accordion | `FAQSection.tsx`, `FAQAccordion.tsx` |
+| 12 | Final CTA | `FinalCTASection.tsx` |
+| 13 | Footer with policy links | `components/layout/Footer.tsx` |
+
+Also included: a mobile sticky price bar (hides over pricing, FAQ, final CTA and footer; can be dismissed), a "purchase link available soon" notice, placeholder policy pages, a 404 page, an auto-generated social image, a sitemap and `robots.txt`.
+
+## 2. Tech stack
+
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4
+- Lucide React icons
+- Geist font (self-hosted through the `geist` package, so no external font requests)
+- `next/image` for optimised images
+- `sharp` (dev only) to generate the placeholder illustrations
+
+Server components are the default. Only the interactive parts are client components: CTA button, notice, mobile menu, FAQ, sticky bar and before/after slider.
+
+## 3. Folder structure
+
+```
+app/
+  layout.tsx            Root layout, fonts, SEO metadata
+  page.tsx              The landing page (section order)
+  globals.css           Theme colours, base styles
+  opengraph-image.tsx   Social share image (generated from config)
+  twitter-image.tsx
+  icon.svg              Favicon
+  robots.ts, sitemap.ts, not-found.tsx
+  privacy-policy/, terms/, refund-policy/   Placeholder policy pages
+components/
+  layout/               Header, MobileMenu, Footer, Logo, PolicyPlaceholder
+  sections/             One file per page section
+  ui/                   CheckoutButton, CheckoutNotice, StickyMobileCTA, FAQItem,
+                        AssetCard, AssetImage, BeforeAfter, SectionHeading, Button
+config/
+  product.ts            ★ Product facts: price, copy, categories, software, FAQ, images
+  site.ts               ★ Brand, navigation, policy links, contact, social, SEO text
+lib/
+  checkout.ts           Reads and validates the checkout URL
+  analytics.ts          Click-tracking hook (no-op until analytics is added)
+public/assets/          Images (see section 9)
+scripts/
+  generate-placeholders.mjs   Regenerates the placeholder illustrations
+```
+
+## 4. Install
+
+Requires Node.js 20.9 or newer.
+
+```bash
+npm install
+```
+
+## 5. Run the development server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000. In development, every placeholder image shows a small badge with its file path and what should replace it. The badge does **not** appear in production.
+
+## 6. Production build
+
+```bash
+npm run build     # type-checks and builds
+npm start         # serves the production build
+npm run lint      # ESLint
+npm run typecheck # TypeScript only
+```
+
+## 7. Update the price
+
+Open `config/product.ts` and change one value:
+
+```ts
+price: 39,
+```
+
+Every price on the site reads from this value: hero button, offer card, sticky bar, final CTA, mobile menu and social image. It is formatted in Indian style (₹39, ₹1,499). The site never shows an original or crossed-out price, a discount, a countdown or a deadline.
+
+## 8. Update product text
+
+All product copy is in `config/product.ts`:
+
+- `name`, `tagline`, `description`
+- `stats` (500GB+, 1,00,000+, 6 platforms, 24 hrs)
+- `categories`: name, description, examples, showcase heading, body, points and image for each
+- `software` and `compatibilityDisclaimer`
+- `benefits`, `audience`, `access`, `bonus`
+- `cta`: button labels and the "available soon" message
+- `faqs`: questions and answers
+
+Navigation, SEO title and description, policy links, contact details and social links are in `config/site.ts`. Section headings that are not product facts are written directly in each section file.
+
+## 9. Replace images
+
+The current images are **original abstract illustrations**, not product screenshots. They are captioned "Illustrative preview" on the page. Replace each one with a real preview from the bundle, keeping the same path and aspect ratio (or change `src`, `width` and `height` in `config/product.ts`). Also update the `alt` text.
+
+| File | Ratio | Replace with |
+|---|---|---|
+| `public/assets/transitions/cinematic-transitions.webp` | 16:10 | A still frame or contact sheet from the transition packs |
+| `public/assets/luts/color-grading-before.webp` | 16:10 | A real ungraded (flat/log) frame |
+| `public/assets/luts/color-grading-after.webp` | 16:10 | **The same frame** after one of the bundle's LUTs (must match "before") |
+| `public/assets/sound-effects/audio-timeline.webp` | 16:10 | Your own timeline screenshot using the sound effects |
+| `public/assets/vfx/fire-smoke-overlays.webp` | 16:10 | A still of fire, smoke or light-leak overlays from the bundle |
+| `public/assets/plugins/creative-tools.webp` | 16:10 | A screenshot of a plugin or tool that is actually included |
+| `public/assets/general/course-bonus.webp` | 1:1 | A static graphic for the course bonus (not a video thumbnail) |
+
+Tips:
+- Use WebP or AVIF, about 1600 px wide (16:10) or 1200 px square. `next/image` serves resized versions automatically.
+- Only use images you own or are licensed to use. Don't use software logos or interface screenshots from unknown sources.
+- `npm run images` regenerates the placeholders and **overwrites** these files, so don't run it after adding real images.
+- The hero visual is drawn in code (`components/sections/HeroVisual.tsx`) and needs no image.
+- Social image: `app/opengraph-image.tsx` builds it from config. To use your own, delete that file and `app/twitter-image.tsx`, then add `app/opengraph-image.png` (1200×630).
+- Favicon: replace `app/icon.svg`, or add `app/icon.png`.
+
+## 10. Add the SuperProfile checkout URL
+
+Every purchase button on the site uses **one** setting: `NEXT_PUBLIC_CHECKOUT_URL`.
+
+- **Empty (default):** clicking a purchase button shows "Purchase link will be available soon." Nothing breaks and nothing navigates.
+- **Set:** every purchase button becomes a normal link to that URL. Only full `https://` links are accepted; anything else is ignored and treated as empty.
+
+**Locally:** copy `.env.example` to `.env.local` and fill it in:
+
+```bash
+NEXT_PUBLIC_CHECKOUT_URL=https://superprofile.bio/your-product-link
+```
+
+**On Vercel:** go to Project → Settings → Environment Variables, add `NEXT_PUBLIC_CHECKOUT_URL` for Production (and Preview if you want it), then **redeploy**. `NEXT_PUBLIC_` values are built into the page, so a redeploy is required after any change.
+
+Checkout opens in the same tab. To open it in a new tab instead, set `checkoutOpensInNewTab: true` in `config/product.ts`.
+
+## 11. Site URL for SEO
+
+Set `NEXT_PUBLIC_SITE_URL` to your public domain, e.g. `https://www.yourdomain.com` with no trailing slash. It is used for the canonical URL, `sitemap.xml`, `robots.txt` and social-card URLs. On Vercel, if it isn't set, the project's production domain is used automatically.
+
+## 12. Deploy on Vercel
+
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project**, import the repo, and keep the detected **Next.js** preset. The build command (`next build`) and output need no changes.
+3. Add the environment variables `NEXT_PUBLIC_SITE_URL` and, once you have it, `NEXT_PUBLIC_CHECKOUT_URL`.
+4. Deploy. Every asset is in `public/`, and no server secrets or API routes are required.
+
+### Analytics (optional, later)
+
+No tracking is installed and no IDs are invented. If you later add Google Analytics, Google Tag Manager or Meta Pixel in `app/layout.tsx`, `lib/analytics.ts` will forward purchase-button clicks as a **click** event (`checkout_cta_click` / `CheckoutCtaClick`) with the button location. It never sends a "Purchase" event, because purchases happen on SuperProfile.
+
+## 13. Details that need owner confirmation
+
+The page uses only the supplied product information. These items are still unknown and were **left out or written carefully**:
+
+- [ ] **Checkout URL:** add `NEXT_PUBLIC_CHECKOUT_URL` when ready.
+- [ ] **Public domain:** set `NEXT_PUBLIC_SITE_URL`.
+- [ ] **Real preview images** for each category and the course bonus (section 9).
+- [ ] **Policy pages:** `/privacy-policy`, `/terms` and `/refund-policy` are clearly marked placeholders (and set to `noindex`). Replace them with your real policies.
+- [ ] **Support contact:** add an email or URL in `config/site.ts` → `contact` to show a Contact link. Until then, buyers are told to use the support details provided with their purchase.
+- [ ] **Course bonus details:** names, modules, language, platform and access period are not stated anywhere.
+- [ ] **Delivery method:** how access is delivered (email, link, drive, etc.) is not stated.
+- [ ] **Plugins & tools:** specific names, versions and requirements are not stated.
+- [ ] **File formats and per-category counts:** not stated. Only the 500GB+ / 1,00,000+ totals are used.
+- [ ] **Compatibility:** shown as resources "for multiple editing workflows" with a disclaimer. No universal compatibility is claimed.
+- [ ] **Testimonials / social proof:** none are shown. Add only genuine, permissioned reviews.
+- [ ] **Price:** ₹39 is taken from the supplied product page. Confirm it in `config/product.ts`.
+- [ ] **Social links:** add them in `config/site.ts` → `social` if wanted.
